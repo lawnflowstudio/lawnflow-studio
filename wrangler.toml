@@ -1,0 +1,6 @@
+# ═════════════════════════════════════════════════════════════════
+# LAWNFLOW STUDIO — CLOUDFLARE PAGES WRANGLER CONFIGURATION
+# ═════════════════════════════════════════════════════════════════
+name = "lawnflow-studio"
+compatibility_date = "2024-11-01"
+pages_build_output_dir = "."

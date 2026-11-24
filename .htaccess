@@ -1,0 +1,34 @@
+# ═════════════════════════════════════════════════════════════════
+# LAWNFLOW STUDIO — APACHE / CPANEL SECURITY & BOT SHIELD
+# ═════════════════════════════════════════════════════════════════
+
+# Disable directory browsing
+Options -Indexes
+
+# Block sensitive files from being downloaded
+<FilesMatch "\.(md|json|lock|log|git|env)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Specifically protect internal backend setup files
+<Files "GOOGLE_SHEETS_SETUP.md">
+    Order allow,deny
+    Deny from all
+</Files>
+
+<Files "google-apps-script.js">
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Security Headers
+<IfModule mod_headers.c>
+    Header set X-Frame-Options "DENY"
+    Header set X-Content-Type-Options "nosniff"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+    Header set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    Header set X-XSS-Protection "1; mode=block"
+    Header set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload" env=HTTPS
+</IfModule>
+

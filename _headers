@@ -1,0 +1,36 @@
+# ═════════════════════════════════════════════════════════════════
+# LAWNFLOW STUDIO — ENTERPRISE SECURITY HEADERS
+# ═════════════════════════════════════════════════════════════════
+
+/*
+  # Clickjacking Defense: Prevent embedding in any third-party frame or app
+  X-Frame-Options: DENY
+
+  # MIME Sniffing Defense: Block malicious payload sniffing
+  X-Content-Type-Options: nosniff
+
+  # Referrer Policy: Protect internal URLs & parameters from leaking cross-origin
+  Referrer-Policy: strict-origin-when-cross-origin
+
+  # Permissions Policy: Disable unused device sensors and invasive APIs
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+
+  # Cross-Origin Isolation & Opener Policy
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+  Cross-Origin-Resource-Policy: same-origin
+
+  # Strict Transport Security (HTTPS enforcement)
+  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+
+  # Content Security Policy: Authorize only legitimate trusted endpoints
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://formsubmit.co; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://formsubmit.co;
+
+# Restrict & block indexing of internal setup and backend scripts
+/google-apps-script.js
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet
+  Cache-Control: no-store, no-cache, must-revalidate
+
+/GOOGLE_SHEETS_SETUP.md
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet
+  Cache-Control: no-store, no-cache, must-revalidate
+
