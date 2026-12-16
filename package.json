@@ -4,22 +4,22 @@
   "description": "High-Converting Websites & Custom Branding for Lawn Care and Landscaping Contractors",
   "main": "main.js",
   "scripts": {
-    "start": "wrangler pages dev .",
-    "dev": "wrangler pages dev .",
-    "build": "node -e \"console.log('Build complete: Static site ready for Cloudflare Pages')\"",
-    "deploy": "wrangler pages deploy . --project-name=lawnflow-studio",
-    "deploy:prod": "wrangler pages deploy . --project-name=lawnflow-studio --branch=main"
+    "start": "npm run dev",
+    "dev": "npm run build && wrangler dev",
+    "build": "node scripts/build.mjs",
+    "deploy": "npm run build && wrangler deploy",
+    "deploy:prod": "npm run build && wrangler deploy"
   },
   "keywords": [
     "lawn-care",
     "landscaping",
     "web-design",
-    "cloudflare-pages",
+    "cloudflare-workers",
     "wrangler"
   ],
   "author": "Lawnflow Studio",
   "license": "ISC",
   "devDependencies": {
-    "wrangler": "^3.91.0"
+    "wrangler": "^4.0.0"
   }
 }
