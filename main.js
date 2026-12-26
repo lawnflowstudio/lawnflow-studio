@@ -277,11 +277,10 @@ mobileNav.innerHTML = `
     <a href="#home" class="mobile-link">Home</a>
     <a href="#projects" class="mobile-link">Projects</a>
     <a href="#pricing" class="mobile-link">Pricing</a>
-    <a href="#reviews" class="mobile-link">Reviews</a>
     <a href="#faq" class="mobile-link">FAQ</a>
-    <a href="#contact" class="mobile-link">Contact</a>
+    <a href="#contact" class="mobile-link">Order / Sign Up</a>
   </div>
-  <a href="#contact" class="btn btn--primary mobile-nav__cta" id="mobileNavCta">Book a Free Demo &rarr;</a>
+  <a href="#pricing" class="btn btn--primary mobile-nav__cta" id="mobileNavCta">Place Order (88% Off) &rarr;</a>
 `;
 document.body.appendChild(mobileNav);
 
@@ -1589,6 +1588,8 @@ if (scrollTopBtn) {
   const businessInput = document.getElementById('demoBusiness');
   const emailInput = document.getElementById('demoEmail');
   const briefInput = document.getElementById('demoBrief');
+  const requestTypeSelect = document.getElementById('demoRequestType');
+  const packageSelect = document.getElementById('demoPackage');
   const submitBtn = document.getElementById('demoSubmitBtn');
   const successBox = document.getElementById('demoFormSuccess');
 
@@ -1612,12 +1613,29 @@ if (scrollTopBtn) {
     });
   }
 
-  // Pricing buttons scroll to contact form and focus name
-  document.querySelectorAll('.pricing-card__btn, .pricing-care-btn').forEach(btn => {
+  // Pricing & CTA buttons pre-select package/action and focus form
+  document.querySelectorAll('.pricing-card__btn, .pricing-card__demo-link, .pricing-care-btn, [data-action]').forEach(btn => {
     btn.addEventListener('click', () => {
-      const planName = btn.getAttribute('data-plan') ||
-        btn.closest('.pricing-card')?.querySelector('.pricing-card__title')?.textContent?.trim() ||
-        btn.closest('.pricing-care-card')?.querySelector('.pricing-care-plan')?.textContent?.trim();
+      const planName = btn.getAttribute('data-plan');
+      const actionType = btn.getAttribute('data-action');
+
+      if (actionType && requestTypeSelect) {
+        for (const opt of requestTypeSelect.options) {
+          if (opt.value.toLowerCase() === actionType.toLowerCase()) {
+            requestTypeSelect.value = opt.value;
+            break;
+          }
+        }
+      }
+
+      if (planName && packageSelect) {
+        for (const opt of packageSelect.options) {
+          if (opt.value === planName) {
+            packageSelect.value = opt.value;
+            break;
+          }
+        }
+      }
 
       if (planName) {
         try {
@@ -1689,10 +1707,13 @@ if (scrollTopBtn) {
 
     if (hasError) return;
 
-    let chosenPlan = 'Custom Free Demo';
+    let chosenPlan = packageSelect ? packageSelect.value : 'Standard Growth Website ($30 — 7 Days)';
+    const requestType = requestTypeSelect ? requestTypeSelect.value : 'Place Order';
     try {
-      const stored = sessionStorage.getItem('lawnflow_selected_plan');
-      if (stored) chosenPlan = stored;
+      if (!packageSelect) {
+        const stored = sessionStorage.getItem('lawnflow_selected_plan');
+        if (stored) chosenPlan = stored;
+      }
     } catch (e) {}
 
     // Submit button loading state
@@ -1710,8 +1731,9 @@ if (scrollTopBtn) {
       businessName: business,
       project_brief: brief,
       details: brief,
-      package: chosenPlan,
-      source: 'Website Free Demo Form'
+      request_type: requestType,
+      package: `${requestType} — ${chosenPlan}`,
+      source: 'Website Order & Free Demo Form'
     };
 
     // Action 1: Instant sync to Google Sheets & Gmail notification alert
@@ -1739,9 +1761,10 @@ if (scrollTopBtn) {
       name: name,
       business_name: business,
       email: email,
+      request_type: requestType,
       project_brief: brief,
       package_interested: chosenPlan,
-      _subject: `🌿 New Lawnflow Studio Demo Request: ${business} (${name})`,
+      _subject: `🌿 New Lawnflow Studio ${requestType}: ${business} (${name})`,
       _template: 'table',
       _captcha: 'false'
     };
@@ -1929,7 +1952,7 @@ function initLawnflowBot() {
   const KNOWLEDGE_BASE = [
     {
       keywords: ['delivery', 'fast', 'how long', 'turnaround', 'time', 'when', 'speed', 'days', 'hours', 'timeline'],
-      answer: "We design, build, and launch complete custom lawn care websites in just 5 to 7 business days! 🚀 Plus, we deliver a 100% Free Custom Homepage Demo first before any payment commitment."
+      answer: "Fast, hassle-free delivery! Basic / Starter takes 3 days, Standard takes 7 days, and Premium takes 7 days. 🚀 Plus, a Free Custom Demo is available on every package!"
     },
     {
       keywords: ['revision', 'revisions', 'change', 'changes', 'edit', 'modify', 'unlimited', 'guarantee', 'money back'],
@@ -1941,7 +1964,7 @@ function initLawnflowBot() {
     },
     {
       keywords: ['price', 'pricing', 'cost', 'how much', 'rates', 'packages', 'package'],
-      answer: "We offer 3 clear, transparent website packages built specifically for lawn & landscaping pros:\n\n• Starter Landing Page ($150): High-converting single-page site for spring ads or new businesses.\n• Standard Growth Website ($250 - Most Popular): Complete 5-page site, dedicated service pages, local SEO, click-to-call, quote funnel.\n• Premium Complete Pro ($500): 10+ pages, multi-city landing pages, automated booking setup, speed optimization.\n\nAll packages include our 100% Money-Back Guarantee!"
+      answer: "🎄 Christmas Special (Dec 27–31) — 88% OFF All Packages:\n\n• Basic / Starter ($18, reg. $150 — 3 Days Delivery): High-converting 1-page landing site.\n• Standard Growth ($30, reg. $250 — 7 Days Delivery): Complete 5-page site, local SEO, click-to-call, quote funnel.\n• Premium Pro ($60, reg. $500 — 7 Days Delivery): Full custom site, booking/payment setup, live chat, local SEO.\n\nFree Custom Demo available on all packages!"
     },
     {
       keywords: ['seo', 'gbp', 'google business', 'maps', 'rank', 'near me', 'local search', 'google'],
@@ -2034,22 +2057,22 @@ function initLawnflowBot() {
       const packages = [
         {
           id: 'starter',
-          name: 'Starter Landing Page',
-          price: '$150',
-          desc: 'High-converting 1-page site, fast quote form, mobile optimized, basic local SEO.'
+          name: 'Basic / Starter (3 Days)',
+          price: '$18 (88% Off)',
+          desc: 'High-converting 1-page site, fast quote form, mobile optimized. Reg. $150.'
         },
         {
           id: 'standard',
-          name: 'Standard Growth Website',
-          price: '$250',
-          desc: 'Complete 5-page website, dedicated service pages, local SEO, click-to-call, quote funnel.',
+          name: 'Standard Growth (7 Days)',
+          price: '$30 (88% Off)',
+          desc: 'Complete 5-page website, local SEO, click-to-call, quote funnel. Reg. $250.',
           popular: true
         },
         {
           id: 'premium',
-          name: 'Premium Complete Pro',
-          price: '$500',
-          desc: '10+ pages, multi-city landing pages, automated booking setup, speed optimization.'
+          name: 'Premium Complete Pro (7 Days)',
+          price: '$60 (88% Off)',
+          desc: 'Full custom site, booking/payment setup, live chat, local SEO. Reg. $500.'
         }
       ];
 
@@ -2211,7 +2234,7 @@ function initLawnflowBot() {
       return [
         { label: '🚀 Free Homepage Demo', text: 'How does the free custom homepage demo work?' },
         { label: '📦 See Website Packages', text: 'What are your website packages and pricing?' },
-        { label: '⚡ 5-7 Days Launch', text: 'How fast is turnaround for a full website?' },
+        { label: '⚡ 3-7 Days Delivery', text: 'How fast is turnaround for a full website?' },
         { label: '📈 Local Lawn Care SEO', text: 'How do you optimize for local lawn care SEO?' },
         { label: '💬 WhatsApp Support', text: 'Can I chat with you on WhatsApp?' }
       ];
@@ -2229,9 +2252,9 @@ function initLawnflowBot() {
       ];
     } else if (leadState.step === 3) {
       return [
-        { label: 'Starter ($150)', text: 'Starter Landing Page ($150)' },
-        { label: 'Standard ($250)', text: 'Standard Growth Website ($250)' },
-        { label: 'Premium ($500)', text: 'Premium Complete Pro ($500)' },
+        { label: 'Basic ($18 • 3 Days)', text: 'Basic / Starter Landing Page ($18 — 3 Days)' },
+        { label: 'Standard ($30 • 7 Days)', text: 'Standard Growth Website ($30 — 7 Days)' },
+        { label: 'Premium ($60 • 7 Days)', text: 'Premium Complete Pro ($60 — 7 Days)' },
         { label: '🚀 Free Demo First', text: 'I want a Free Homepage Demo first' }
       ];
     }
@@ -2266,7 +2289,7 @@ function initLawnflowBot() {
           _subject: `🚀 New Website Demo Request: ${data.businessName || 'Lawn Care Pro'}`,
           business_name: data.businessName || 'N/A',
           email: data.email || 'N/A',
-          package: data.package || 'Standard ($250)',
+          package: data.package || 'Standard ($30)',
           project_brief: data.details || 'N/A',
           source: 'Lawnflow AI Bot Assistant'
         })
@@ -2285,7 +2308,7 @@ function initLawnflowBot() {
         businessName: data.businessName || data.business_name || 'N/A',
         details: data.details || 'N/A',
         short_details: data.details || 'N/A',
-        package: data.package || 'Standard Growth Website ($250)',
+        package: data.package || 'Standard Growth Website ($30 — 7 Days)',
         source: 'Website AI Bot Assistant',
         contact_source: 'Website AI Bot Assistant'
       };
@@ -2393,9 +2416,10 @@ function initLawnflowBot() {
 
       botReply({
         text: `Got it! Which website package fits your business best?\n\n` +
-              `• Starter Landing Page ($150): High-converting 1-page site for spring ads or new businesses.\n\n` +
-              `• Standard Growth Website ($250 - Most Popular): Complete 5-page site, local SEO, instant quote funnel.\n\n` +
-              `• Premium Complete Pro ($500): 10+ pages, multi-city landing pages, automated booking setup.\n\n` +
+              `🎄 Christmas Special (Dec 27–31) — 88% OFF:\n\n` +
+              `• Basic / Starter ($18, reg. $150 • 3 Days): High-converting 1-page site.\n\n` +
+              `• Standard Growth ($30, reg. $250 • 7 Days — Most Popular): Complete 5-page site, local SEO, quote funnel.\n\n` +
+              `• Premium Complete Pro ($60, reg. $500 • 7 Days): Full custom site, booking/payment setup, live chat.\n\n` +
               `(Or select 'Free Demo First' and we'll build your homepage preview before you decide!)`,
         packageCards: true
       });
@@ -2405,16 +2429,16 @@ function initLawnflowBot() {
 
     // Step 3: Package Selection
     if (leadState.step === 3) {
-      let chosen = 'Standard Growth Website ($250)';
+      let chosen = 'Standard Growth Website ($30 — 7 Days)';
       const lower = userMessageClean.toLowerCase();
-      if (lower.includes('starter') || lower.includes('150')) {
-        chosen = 'Starter Landing Page ($150)';
-      } else if (lower.includes('premium') || lower.includes('500')) {
-        chosen = 'Premium Complete Pro ($500)';
+      if (lower.includes('starter') || lower.includes('basic') || lower.includes('18') || lower.includes('150')) {
+        chosen = 'Basic / Starter Landing Page ($18 — 3 Days)';
+      } else if (lower.includes('premium') || lower.includes('60') || lower.includes('500')) {
+        chosen = 'Premium Complete Pro ($60 — 7 Days)';
       } else if (lower.includes('demo') || lower.includes('free')) {
         chosen = 'Free Custom Homepage Demo ($0 upfront)';
-      } else if (lower.includes('standard') || lower.includes('250')) {
-        chosen = 'Standard Growth Website ($250)';
+      } else if (lower.includes('standard') || lower.includes('30') || lower.includes('250')) {
+        chosen = 'Standard Growth Website ($30 — 7 Days)';
       } else {
         chosen = userMessageClean;
       }
@@ -2502,11 +2526,11 @@ function initLawnflowBot() {
       showChatView();
       if (messagesEl.children.length === 0) {
         botReply({
-          text: `Here are our 3 custom lawn care website packages:\n\n` +
-                `• Starter Landing Page ($150): High-converting 1-page site, fast quote form, mobile-optimized, basic local SEO.\n` +
-                `• Standard Growth Website ($250 - Most Popular): Complete 5-page site, dedicated service pages, local SEO, click-to-call, instant quote funnel.\n` +
-                `• Premium Complete Pro ($500): 10+ pages, multi-city landing pages, automated booking setup, speed optimization.\n\n` +
-                `All packages include our 100% Money-Back Guarantee and a Free Custom Homepage Demo!`,
+          text: `🎄 Christmas Special (Dec 27–31) — 88% OFF All Packages:\n\n` +
+                `• Basic / Starter ($18, reg. $150 • 3 Days Delivery): High-converting 1-page site, fast quote form.\n` +
+                `• Standard Growth ($30, reg. $250 • 7 Days Delivery — Most Popular): Complete 5-page site, local SEO, quote funnel.\n` +
+                `• Premium Complete Pro ($60, reg. $500 • 7 Days Delivery): Full custom site, booking/payment setup, live chat.\n\n` +
+                `Free Custom Demo available on all packages — simple and hassle-free!`,
           packageCards: true
         }, 200);
         renderQuickChips(getChipsForCurrentStep());
