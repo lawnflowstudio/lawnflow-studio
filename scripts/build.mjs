@@ -7,6 +7,7 @@ const distDir = path.join(rootDir, 'dist');
 const staticDirectories = ['assets', 'Protfolio'];
 const staticFiles = [
   'main.js',
+  'site-shell.js',
   'style.css',
   'robots.txt',
   '_headers',

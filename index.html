@@ -73,34 +73,8 @@
     </div>
   </div>
 
-  <!-- NAVBAR -->
-  <header class="navbar" id="navbar">
-    <div class="christmas-promo-bar">
-      <span>🎄 <strong>Christmas Special (Dec 27–31): 88% OFF</strong> All Packages &bull; <strong>Free Demo Available</strong> &bull; Simple &amp; Hassle-Free</span>
-      <a href="#pricing" class="christmas-promo-cta">Place Order &rarr;</a>
-    </div>
-    <div class="navbar__container">
-      <a href="#" class="navbar__logo" id="navLogo" aria-label="Lawnflow Studio">
-        <img src="assets/logo-black.webp" alt="Lawnflow Studio" class="navbar__brand-logo navbar__brand-logo--dark" width="200" height="54" decoding="async" />
-        <img src="assets/logo-white.webp" alt="Lawnflow Studio" class="navbar__brand-logo navbar__brand-logo--light" width="200" height="54" decoding="async" />
-      </a>
-
-      <nav class="navbar__nav" id="navMenu">
-        <a href="#home" class="navbar__link">Home</a>
-        <a href="#projects" class="navbar__link">Projects</a>
-        <a href="#pricing" class="navbar__link">Pricing</a>
-        <a href="#faq" class="navbar__link">FAQ</a>
-        <a href="#contact" class="navbar__link">Order / Sign Up</a>
-      </nav>
-
-      <div class="navbar__actions">
-        <a href="#pricing" class="btn btn--primary nav-cta" id="navCta">Place Order &bull; 88% Off</a>
-        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
-    </div>
-  </header>
+  <!-- NAVBAR (Populated cleanly by site-shell.js with New Year Countdown, Search, Wishlist, Profile, Sign Up / Log In & Main Menu) -->
+  <header class="lf-site-header" id="navbar"></header>
 
   <!-- HERO SECTION -->
   <section class="hero" id="home">
@@ -114,7 +88,7 @@
             <path
               d="M12 2l1.6 5.5L19 4.8l-3.2 4.8 5.7 1.4-5.7 1.4 3.2 4.8-5.4-2.7L12 22l-1.6-5.5L5 19.2l3.2-4.8-5.7-1.4 5.7-1.4-3.2-4.8 5.4 2.7z" />
           </svg>
-          🎄 Christmas Deal (Dec 27–31): 88% OFF &bull; Free Custom Demo Available
+          🎆 New Year Offer (Dec 27–31): 88% OFF &bull; Free Custom Demo Available
         </div>
 
         <h1 class="hero__headline" id="heroHeadline">
@@ -351,7 +325,7 @@
     <div class="ticker-track">
       <!-- Set 1 -->
       <span class="ticker-star">✦</span><span>Free Live Preview</span>
-      <span class="ticker-star">✦</span><span>🎄 Christmas 88% OFF (Dec 27–31)</span>
+      <span class="ticker-star">✦</span><span>🎆 New Year 88% OFF (Dec 27–31)</span>
       <span class="ticker-star">✦</span><span>Basic $18 • 3-Day Delivery</span>
       <span class="ticker-star">✦</span><span>Standard $30 • 7-Day Delivery</span>
       <span class="ticker-star">✦</span><span>Premium $60 • 7-Day Delivery</span>
@@ -360,7 +334,7 @@
       <span class="ticker-star">✦</span><span>Mobile Click-to-Call</span>
       <!-- Set 2 (Identical duplicate for seamless continuous infinite loop) -->
       <span class="ticker-star">✦</span><span>Free Live Preview</span>
-      <span class="ticker-star">✦</span><span>🎄 Christmas 88% OFF (Dec 27–31)</span>
+      <span class="ticker-star">✦</span><span>🎆 New Year 88% OFF (Dec 27–31)</span>
       <span class="ticker-star">✦</span><span>Basic $18 • 3-Day Delivery</span>
       <span class="ticker-star">✦</span><span>Standard $30 • 7-Day Delivery</span>
       <span class="ticker-star">✦</span><span>Premium $60 • 7-Day Delivery</span>
@@ -635,7 +609,7 @@
             <path
               d="M12 2l1.6 5.5L19 4.8l-3.2 4.8 5.7 1.4-5.7 1.4 3.2 4.8-5.4-2.7L12 22l-1.6-5.5L5 19.2l3.2-4.8-5.7-1.4 5.7-1.4-3.2-4.8 5.4 2.7z" />
           </svg>
-          🎄 Christmas Special (Dec 27–31): 88% OFF All Plans
+          🎆 New Year Offer (Dec 27–31): 88% OFF All Plans
         </div>
         <h2 class="pricing__headline">
           Simple, Hassle-Free Pricing <span class="accent-text">88% OFF Until Dec 31</span>
@@ -659,8 +633,16 @@
                 Page</span>
             </div>
             <div class="pricing-card__meta-row">
-              <span class="pricing-card__discount-badge">88% OFF &bull; Dec 27–31</span>
+              <span class="pricing-card__discount-badge">88% OFF &bull; New Year</span>
               <span class="pricing-card__delivery-pill">⚡ 3 Days Delivery</span>
+              <button type="button" class="lf-save-wish-btn"
+                data-wishlist-id="pkg-basic"
+                data-wishlist-name="Basic / Starter Landing Page ($18)"
+                data-wishlist-meta="3 Days Delivery • New Year 88% OFF"
+                data-wishlist-url="contact.html?action=Place+Order&package=Basic+%2F+Starter+Landing+Page+(%2418+%E2%80%94+3+Days)">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                <span data-wishlist-label>Save</span>
+              </button>
             </div>
             <p class="pricing-card__desc"
               style="font-size: 0.9rem; color: #4b5563; min-height: 48px; margin: 8px 0 12px; line-height: 1.5;">
@@ -749,8 +731,16 @@
                 Growth Website</span>
             </div>
             <div class="pricing-card__meta-row">
-              <span class="pricing-card__discount-badge">88% OFF &bull; Dec 27–31</span>
+              <span class="pricing-card__discount-badge">88% OFF &bull; New Year</span>
               <span class="pricing-card__delivery-pill">⚡ 7 Days Delivery</span>
+              <button type="button" class="lf-save-wish-btn"
+                data-wishlist-id="pkg-standard"
+                data-wishlist-name="Standard Growth Website ($30)"
+                data-wishlist-meta="7 Days Delivery • New Year 88% OFF"
+                data-wishlist-url="contact.html?action=Place+Order&package=Standard+Growth+Website+(%2430+%E2%80%94+7+Days)">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                <span data-wishlist-label>Save</span>
+              </button>
             </div>
             <p class="pricing-card__desc"
               style="font-size: 0.9rem; color: #4b5563; min-height: 48px; margin: 8px 0 12px; line-height: 1.5;">
@@ -843,8 +833,16 @@
                 Pro Business Site</span>
             </div>
             <div class="pricing-card__meta-row">
-              <span class="pricing-card__discount-badge">88% OFF &bull; Dec 27–31</span>
+              <span class="pricing-card__discount-badge">88% OFF &bull; New Year</span>
               <span class="pricing-card__delivery-pill">⚡ 7 Days Delivery</span>
+              <button type="button" class="lf-save-wish-btn"
+                data-wishlist-id="pkg-premium"
+                data-wishlist-name="Premium Pro Business Site ($60)"
+                data-wishlist-meta="7 Days Delivery • New Year 88% OFF"
+                data-wishlist-url="contact.html?action=Place+Order&package=Premium+Pro+Business+Site+(%2460+%E2%80%94+7+Days)">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                <span data-wishlist-label>Save</span>
+              </button>
             </div>
             <p class="pricing-card__desc"
               style="font-size: 0.9rem; color: #4b5563; min-height: 48px; margin: 8px 0 12px; line-height: 1.5;">
@@ -1393,24 +1391,25 @@
 
         <!-- Menu 1: Quick Links -->
         <div class="site-footer__col">
-          <h4 class="footer-col-title">Quick Links</h4>
+          <h4 class="footer-col-title">Pages</h4>
           <ul class="footer-col-list">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#pricing">Pricing</a></li>
-            <li><a href="#faq">FAQ</a></li>
-            <li><a href="#contact">Order / Sign Up</a></li>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="problems.html">Problems</a></li>
+            <li><a href="solution.html">Solution</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="reviews.html">Reviews</a></li>
+            <li><a href="contact.html">Contact</a></li>
           </ul>
         </div>
 
         <!-- Menu 2: Packages -->
         <div class="site-footer__col">
-          <h4 class="footer-col-title">Packages (88% Off • Dec 27–31)</h4>
+          <h4 class="footer-col-title">New Year Offer (88% Off • Dec 27–31)</h4>
           <ul class="footer-col-list">
-            <li><a href="#pricing">Basic / Starter ($18 &bull; 3 Days)</a></li>
-            <li><a href="#pricing">Standard Growth ($30 &bull; 7 Days)</a></li>
-            <li><a href="#pricing">Premium Pro Site ($60 &bull; 7 Days)</a></li>
-            <li><a href="#contact">Free Custom Demo (All Plans)</a></li>
+            <li><a href="contact.html?action=Place+Order&package=Basic+%2F+Starter+Landing+Page+(%2418+%E2%80%94+3+Days)">Basic / Starter ($18 &bull; 3 Days)</a></li>
+            <li><a href="contact.html?action=Place+Order&package=Standard+Growth+Website+(%2430+%E2%80%94+7+Days)">Standard Growth ($30 &bull; 7 Days)</a></li>
+            <li><a href="contact.html?action=Place+Order&package=Premium+Pro+Business+Site+(%2460+%E2%80%94+7+Days)">Premium Pro Site ($60 &bull; 7 Days)</a></li>
+            <li><a href="contact.html?action=Free+Custom+Demo">Free Custom Demo (All Plans)</a></li>
           </ul>
         </div>
       </div>
@@ -1634,6 +1633,7 @@
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/TextPlugin.min.js"></script>
+  <script defer src="site-shell.js"></script>
   <script defer src="main.js"></script>
 </body>
 

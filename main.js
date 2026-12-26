@@ -262,51 +262,43 @@ ScrollTrigger.create({
   onLeaveBack: () => { navbar.classList.remove('scrolled'); },
 });
 
-/* ═══ MOBILE NAV ═══ */
+/* ═══ MOBILE NAV (Legacy fallback only when site-shell drawer is absent) ═══ */
 const hamburger = document.getElementById('hamburger');
+if (hamburger && !document.getElementById('lfMobileDrawer')) {
+  const mobileNav = document.createElement('div');
+  mobileNav.className = 'mobile-nav';
+  mobileNav.setAttribute('role', 'dialog');
+  mobileNav.setAttribute('aria-modal', 'true');
+  mobileNav.setAttribute('aria-label', 'Mobile Menu');
+  mobileNav.innerHTML = `
+    <button class="mobile-nav__close" id="mobileClose" aria-label="Close menu">✕</button>
+    <div class="mobile-nav__links">
+      <a href="index.html" class="mobile-link">Home</a>
+      <a href="problems.html" class="mobile-link">Problems</a>
+      <a href="solution.html" class="mobile-link">Solution</a>
+      <a href="projects.html" class="mobile-link">Projects</a>
+      <a href="reviews.html" class="mobile-link">Reviews</a>
+      <a href="contact.html" class="mobile-link">Contact</a>
+    </div>
+    <a href="contact.html" class="btn btn--primary mobile-nav__cta" id="mobileNavCta">Place Order (88% Off) &rarr;</a>
+  `;
+  document.body.appendChild(mobileNav);
 
-// Create mobile nav dynamically (No logo displayed when opened)
-const mobileNav = document.createElement('div');
-mobileNav.className = 'mobile-nav';
-mobileNav.setAttribute('role', 'dialog');
-mobileNav.setAttribute('aria-modal', 'true');
-mobileNav.setAttribute('aria-label', 'Mobile Menu');
-mobileNav.innerHTML = `
-  <button class="mobile-nav__close" id="mobileClose" aria-label="Close menu">✕</button>
-  <div class="mobile-nav__links">
-    <a href="#home" class="mobile-link">Home</a>
-    <a href="#projects" class="mobile-link">Projects</a>
-    <a href="#pricing" class="mobile-link">Pricing</a>
-    <a href="#faq" class="mobile-link">FAQ</a>
-    <a href="#contact" class="mobile-link">Order / Sign Up</a>
-  </div>
-  <a href="#pricing" class="btn btn--primary mobile-nav__cta" id="mobileNavCta">Place Order (88% Off) &rarr;</a>
-`;
-document.body.appendChild(mobileNav);
-
-function openMobileNav() {
-  mobileNav.classList.add('open');
-  document.body.style.overflow = 'hidden';
-  if (hamburger) hamburger.setAttribute('aria-expanded', 'true');
-  if (typeof gsap !== 'undefined') {
-    gsap.from('.mobile-nav .mobile-link, .mobile-nav .mobile-nav__cta', {
-      opacity: 0,
-      y: 24,
-      stagger: 0.06,
-      duration: 0.4,
-      ease: 'power3.out'
-    });
-  }
-}
-
-function closeMobileNav() {
-  mobileNav.classList.remove('open');
-  document.body.style.overflow = '';
-  if (hamburger) hamburger.setAttribute('aria-expanded', 'false');
-}
-
-if (hamburger) {
+  const openMobileNav = () => {
+    mobileNav.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    hamburger.setAttribute('aria-expanded', 'true');
+  };
+  const closeMobileNav = () => {
+    mobileNav.classList.remove('open');
+    document.body.style.overflow = '';
+    hamburger.setAttribute('aria-expanded', 'false');
+  };
   hamburger.addEventListener('click', openMobileNav);
+  mobileNav.querySelector('#mobileClose')?.addEventListener('click', closeMobileNav);
+  mobileNav.querySelectorAll('.mobile-link, .mobile-nav__cta').forEach((el) => {
+    el.addEventListener('click', closeMobileNav);
+  });
 }
 
 const mobileCloseBtn = document.getElementById('mobileClose');
@@ -1964,7 +1956,7 @@ function initLawnflowBot() {
     },
     {
       keywords: ['price', 'pricing', 'cost', 'how much', 'rates', 'packages', 'package'],
-      answer: "🎄 Christmas Special (Dec 27–31) — 88% OFF All Packages:\n\n• Basic / Starter ($18, reg. $150 — 3 Days Delivery): High-converting 1-page landing site.\n• Standard Growth ($30, reg. $250 — 7 Days Delivery): Complete 5-page site, local SEO, click-to-call, quote funnel.\n• Premium Pro ($60, reg. $500 — 7 Days Delivery): Full custom site, booking/payment setup, live chat, local SEO.\n\nFree Custom Demo available on all packages!"
+      answer: "🎆 New Year Offer (Dec 27–31) — 88% OFF All Packages:\n\n• Basic / Starter ($18, reg. $150 — 3 Days Delivery): High-converting 1-page landing site.\n• Standard Growth ($30, reg. $250 — 7 Days Delivery): Complete 5-page site, local SEO, click-to-call, quote funnel.\n• Premium Pro ($60, reg. $500 — 7 Days Delivery): Full custom site, booking/payment setup, live chat, local SEO.\n\nFree Custom Demo available on all packages!"
     },
     {
       keywords: ['seo', 'gbp', 'google business', 'maps', 'rank', 'near me', 'local search', 'google'],
@@ -2416,7 +2408,7 @@ function initLawnflowBot() {
 
       botReply({
         text: `Got it! Which website package fits your business best?\n\n` +
-              `🎄 Christmas Special (Dec 27–31) — 88% OFF:\n\n` +
+              `🎆 New Year Offer (Dec 27–31) — 88% OFF:\n\n` +
               `• Basic / Starter ($18, reg. $150 • 3 Days): High-converting 1-page site.\n\n` +
               `• Standard Growth ($30, reg. $250 • 7 Days — Most Popular): Complete 5-page site, local SEO, quote funnel.\n\n` +
               `• Premium Complete Pro ($60, reg. $500 • 7 Days): Full custom site, booking/payment setup, live chat.\n\n` +
@@ -2526,7 +2518,7 @@ function initLawnflowBot() {
       showChatView();
       if (messagesEl.children.length === 0) {
         botReply({
-          text: `🎄 Christmas Special (Dec 27–31) — 88% OFF All Packages:\n\n` +
+          text: `🎆 New Year Offer (Dec 27–31) — 88% OFF All Packages:\n\n` +
                 `• Basic / Starter ($18, reg. $150 • 3 Days Delivery): High-converting 1-page site, fast quote form.\n` +
                 `• Standard Growth ($30, reg. $250 • 7 Days Delivery — Most Popular): Complete 5-page site, local SEO, quote funnel.\n` +
                 `• Premium Complete Pro ($60, reg. $500 • 7 Days Delivery): Full custom site, booking/payment setup, live chat.\n\n` +

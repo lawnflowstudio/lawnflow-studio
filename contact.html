@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact, Order &amp; Free Demo | Lawnflow Studio</title>
+  <meta name="description" content="Place an order at 88% OFF (New Year Offer until Dec 31) or request a 100% Free Custom Homepage Demo." />
+  <link rel="icon" type="image/png" href="assets/favicon.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="lf-site-header" id="navbar"></header>
+
+  <main class="lf-page-main">
+    <div class="lf-page-container" style="max-width: 780px;">
+      <div class="lf-page-hero" style="margin-bottom: 28px;">
+        <span class="lf-page-eyebrow">NEW YEAR OFFER • 88% OFF UNTIL DEC 31</span>
+        <h1 class="lf-page-title">Place Order or Request a Free Demo</h1>
+        <p class="lf-page-sub">
+          Simple and hassle-free: pick your package (Basic $18 / 3 days, Standard $30 / 7 days, or Premium $60 / 7 days) or start with a free custom demo first.
+        </p>
+      </div>
+
+      <div class="contact-demo-form-wrap" id="demoFormWrap" style="max-width: 100%;">
+        <form class="contact-demo-form" id="demoForm" action="https://formsubmit.co/lawnflowstudio@gmail.com" method="POST" novalidate autocomplete="on">
+          <input type="hidden" name="_captcha" value="false" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="_subject" value="🌿 New Order / Demo Request — Lawnflow Studio" />
+
+          <div class="demo-field-row">
+            <div class="demo-field-group">
+              <label class="demo-field-label" for="demoRequestType">What would you like to do? *</label>
+              <select class="demo-field-input demo-field-select" id="demoRequestType" name="request_type">
+                <option value="Place Order">Place Order (New Year 88% Off)</option>
+                <option value="Free Custom Demo">Request Free Custom Demo ($0)</option>
+                <option value="Sign Up / Get Started">Sign Up &amp; Get Started</option>
+              </select>
+            </div>
+
+            <div class="demo-field-group">
+              <label class="demo-field-label" for="demoPackage">Choose Package *</label>
+              <select class="demo-field-input demo-field-select" id="demoPackage" name="package">
+                <option value="Basic / Starter Landing Page ($18 — 3 Days)">Basic / Starter — $18 (reg. $150) • 3 Days</option>
+                <option value="Standard Growth Website ($30 — 7 Days)" selected>Standard — $30 (reg. $250) • 7 Days</option>
+                <option value="Premium Pro Business Site ($60 — 7 Days)">Premium — $60 (reg. $500) • 7 Days</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="demo-field-group">
+            <label class="demo-field-label" for="demoName">Your Name *</label>
+            <input type="text" class="demo-field-input" id="demoName" name="name" placeholder="e.g. John Henderson" required />
+            <span class="msf-error" id="demoNameError">Please enter your name.</span>
+          </div>
+
+          <div class="demo-field-group">
+            <label class="demo-field-label" for="demoBusiness">Business Name *</label>
+            <input type="text" class="demo-field-input" id="demoBusiness" name="business" placeholder="e.g. Henderson Lawn &amp; Landscape LLC" required />
+            <span class="msf-error" id="demoBusinessError">Please enter your business name.</span>
+          </div>
+
+          <div class="demo-field-group">
+            <label class="demo-field-label" for="demoEmail">Your Email *</label>
+            <input type="email" class="demo-field-input" id="demoEmail" name="email" placeholder="e.g. john@hendersonlawn.com" required />
+            <span class="msf-error" id="demoEmailError">Please enter a valid email address.</span>
+          </div>
+
+          <div class="demo-field-group">
+            <label class="demo-field-label" for="demoBrief">Project Brief *</label>
+            <textarea class="demo-field-input demo-field-textarea" id="demoBrief" name="brief" rows="4" placeholder="Tell us your services, service cities, and goals..." required></textarea>
+            <span class="msf-error" id="demoBriefError">Please tell us a little about your project.</span>
+          </div>
+
+          <button type="submit" class="demo-submit-btn" id="demoSubmitBtn">
+            <span>Place Order / Request Free Demo &rarr;</span>
+          </button>
+
+          <div id="demoFormSuccess" style="display:none; text-align:center; padding:14px 10px; background:#dcfce7; border-radius:12px; margin-top:10px;"></div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__container">
+      <div class="site-footer__bottom">
+        <p class="footer-copyright-text">&copy; 2026 Lawnflow Studio. <a href="index.html" style="color:#111;">Home</a> &bull; <a href="problems.html" style="color:#111;">Problems</a> &bull; <a href="solution.html" style="color:#111;">Solution</a> &bull; <a href="projects.html" style="color:#111;">Projects</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script defer src="site-shell.js"></script>
+  <script defer src="main.js"></script>
+</body>
+</html>
