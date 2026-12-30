@@ -903,7 +903,7 @@ body:hover .cursor-dot {
 
 /* Sub-page common layout */
 .lf-page-main {
-  padding-top: 126px;
+  padding-top: 96px;
   padding-bottom: 90px;
   min-height: 75vh;
   background: #f5f7f2;
@@ -1022,7 +1022,7 @@ body:hover .cursor-dot {
   }
 
   .lf-page-main {
-    padding-top: 120px;
+    padding-top: 86px;
     padding-bottom: 110px;
   }
 
@@ -1207,7 +1207,7 @@ body:hover .cursor-dot {
   display: flex;
   align-items: center;
   overflow: hidden;
-  padding-top: 120px;
+  padding-top: 84px;
 }
 
 .hero__container {

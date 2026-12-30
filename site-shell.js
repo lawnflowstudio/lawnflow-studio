@@ -1,6 +1,5 @@
 (function () {
   const PROFILE_KEY = 'lawnflow_profile_v1';
-  const OFFER_DEADLINE = new Date('2026-12-31T23:59:59').getTime();
 
   const SEARCH_ITEMS = [
     { title: 'Website Development & Brand Identity (HTML & Tailwind CSS)', url: 'services.html', tag: 'Services' },
@@ -84,23 +83,6 @@
     }).join('');
 
     return `
-      <div class="lf-countdown-bar" role="region" aria-label="New Year Special Offer">
-        <div class="lf-countdown-bar__inner">
-          <span class="lf-countdown-pill">NEW YEAR OFFER</span>
-          <span class="lf-countdown-text"><strong>88% OFF</strong> Website Development &amp; Brand Identity (Dec 27–31) &bull; Free Demo</span>
-          <div class="lf-countdown-timer" id="lfCountdownTimer" aria-live="off">
-            <span class="lf-cd-unit"><b id="lfCdDays">00</b><small>d</small></span>
-            <span class="lf-cd-sep">:</span>
-            <span class="lf-cd-unit"><b id="lfCdHours">00</b><small>h</small></span>
-            <span class="lf-cd-sep">:</span>
-            <span class="lf-cd-unit"><b id="lfCdMins">00</b><small>m</small></span>
-            <span class="lf-cd-sep">:</span>
-            <span class="lf-cd-unit"><b id="lfCdSecs">00</b><small>s</small></span>
-          </div>
-          <a href="contact.html?action=Place+Order" class="lf-countdown-cta">Place Order &rarr;</a>
-        </div>
-      </div>
-
       <div class="navbar__container">
         <a href="index.html" class="navbar__logo" id="navLogo" aria-label="Lawnflow Studio">
           <img src="assets/logo-black.webp" alt="Lawnflow Studio" class="navbar__brand-logo navbar__brand-logo--dark" width="180" height="48" decoding="async" />
@@ -252,35 +234,6 @@
       </nav>
     `;
     document.body.appendChild(wrapper);
-  }
-
-  function startCountdown() {
-    const dEl = document.getElementById('lfCdDays');
-    const hEl = document.getElementById('lfCdHours');
-    const mEl = document.getElementById('lfCdMins');
-    const sEl = document.getElementById('lfCdSecs');
-    if (!dEl || !hEl || !mEl || !sEl) return;
-
-    function tickUnit(el, val) {
-      const next = String(val).padStart(2, '0');
-      if (el.textContent !== next) {
-        el.textContent = next;
-        el.classList.remove('is-ticking');
-        void el.offsetWidth;
-        el.classList.add('is-ticking');
-      }
-    }
-
-    function update() {
-      const diff = Math.max(0, OFFER_DEADLINE - Date.now());
-      tickUnit(dEl, Math.floor(diff / 86400000));
-      tickUnit(hEl, Math.floor((diff % 86400000) / 3600000));
-      tickUnit(mEl, Math.floor((diff % 3600000) / 60000));
-      tickUnit(sEl, Math.floor((diff % 60000) / 1000));
-    }
-
-    update();
-    setInterval(update, 1000);
   }
 
   function setupSearch() {
@@ -648,8 +601,8 @@
             package: profile.package,
             brief: profile.brief,
           }),
-        }).catch(() => {});
-      } catch {}
+        }).catch(() => { });
+      } catch { }
 
       if (successBox) {
         successBox.style.display = 'block';
@@ -667,7 +620,6 @@
     }
 
     buildDialogsAndMobileBar(activeKey);
-    startCountdown();
     setupSearch();
     setupMobileDrawer();
     setupMobileBottomBar();
