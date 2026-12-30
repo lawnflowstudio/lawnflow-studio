@@ -1,14 +1,14 @@
 (function () {
-  const WISHLIST_KEY = 'lawnflow_wishlist_v1';
   const PROFILE_KEY = 'lawnflow_profile_v1';
   const OFFER_DEADLINE = new Date('2026-12-31T23:59:59').getTime();
 
   const SEARCH_ITEMS = [
-    { title: 'Basic / Starter Landing Page — $18 (3 Days)', url: 'contact.html?action=Place+Order&package=Basic+%2F+Starter+Landing+Page+(%2418+%E2%80%94+3+Days)', tag: '88% Off' },
-    { title: 'Standard Growth Website — $30 (7 Days)', url: 'contact.html?action=Place+Order&package=Standard+Growth+Website+(%2430+%E2%80%94+7+Days)', tag: 'Most Popular' },
-    { title: 'Premium Pro Business Site — $60 (7 Days)', url: 'contact.html?action=Place+Order&package=Premium+Pro+Business+Site+(%2460+%E2%80%94+7+Days)', tag: '88% Off' },
-    { title: 'Problems Lawn Care Websites Face', url: 'problems.html', tag: 'Page' },
-    { title: 'Our Solution & Delivery Process', url: 'solution.html', tag: 'Page' },
+    { title: 'Website Development & Brand Identity (HTML & Tailwind CSS)', url: 'services.html', tag: 'Services' },
+    { title: 'Basic / Starter — $18 (3 Days Delivery • 88% Off)', url: 'contact.html?action=Place+Order&package=Basic+%2F+Starter+Landing+Page+(%2418+%E2%80%94+3+Days)', tag: '88% Off' },
+    { title: 'Standard Growth Website — $30 (7 Days Delivery)', url: 'contact.html?action=Place+Order&package=Standard+Growth+Website+(%2430+%E2%80%94+7+Days)', tag: 'Popular' },
+    { title: 'Premium Pro Business Site — $60 (7 Days Delivery)', url: 'contact.html?action=Place+Order&package=Premium+Pro+Business+Site+(%2460+%E2%80%94+7+Days)', tag: '88% Off' },
+    { title: 'About Lawnflow Studio', url: 'about.html', tag: 'Page' },
+    { title: 'Portfolio Showcase (7 Real Projects)', url: 'portfolio.html', tag: 'Page' },
     { title: 'Executive Lawn Care Case Study', url: 'project-executive-lawn-care.html', tag: 'Project' },
     { title: 'GreenArtisans Luxury Landscaping', url: 'project-greenartisans.html', tag: 'Project' },
     { title: 'Greenly Lawn Care Website', url: 'project-greenly-lawn-care.html', tag: 'Project' },
@@ -16,15 +16,25 @@
     { title: 'Garden Paradise Landscaping', url: 'project-garden-paradise.html', tag: 'Project' },
     { title: 'Evergreen Landscaping Store', url: 'project-evergreen-landscaping.html', tag: 'Project' },
     { title: 'TJH Outdoor LLC Website', url: 'project-tjh-outdoor.html', tag: 'Project' },
+    { title: 'Frequently Asked Questions (FAQ)', url: 'faq.html', tag: 'Page' },
     { title: 'Book Free Custom Demo / Place Order', url: 'contact.html', tag: 'Contact' },
   ];
 
   const NAV_LINKS = [
+    { label: 'Home', href: 'index.html', key: 'home' },
+    { label: 'About', href: 'about.html', key: 'about' },
+    { label: 'Services', href: 'services.html', key: 'services' },
+    { label: 'Portfolio', href: 'portfolio.html', key: 'portfolio' },
+    { label: 'Reviews', href: 'reviews.html', key: 'reviews' },
+    { label: 'FAQ', href: 'faq.html', key: 'faq' },
+    { label: 'Contact', href: 'contact.html', key: 'contact' },
+  ];
+
+  const MOBILE_BAR_LINKS = [
     { label: 'Home', href: 'index.html', key: 'home', icon: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>' },
-    { label: 'Problems', href: 'problems.html', key: 'problems', icon: '<circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>' },
-    { label: 'Solution', href: 'solution.html', key: 'solution', icon: '<path d="M12 2 15 8.5 22 9.3 17 14 18.2 21 12 17.6 5.8 21 7 14 2 9.3 9 8.5z"/>' },
-    { label: 'Projects', href: 'projects.html', key: 'projects', icon: '<rect x="3" y="4" width="18" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="18" x2="12" y2="21"/>' },
-    { label: 'Reviews', href: 'reviews.html', key: 'reviews', badge: 'Soon', icon: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>' },
+    { label: 'Services', href: 'services.html', key: 'services', icon: '<polygon points="12 2 15 8.5 22 9.3 17 14 18.2 21 12 17.6 5.8 21 7 14 2 9.3 9 8.5"/>' },
+    { label: 'Portfolio', href: 'portfolio.html', key: 'portfolio', icon: '<rect x="3" y="4" width="18" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="18" x2="12" y2="21"/>' },
+    { label: 'FAQ', href: 'faq.html', key: 'faq', icon: '<circle cx="12" cy="12" r="9"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>' },
     { label: 'Contact', href: 'contact.html', key: 'contact', icon: '<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>' },
   ];
 
@@ -40,28 +50,13 @@
   function getCurrentPageKey() {
     const file = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
     if (file === '' || file === 'index.html') return 'home';
-    if (file === 'problems.html') return 'problems';
-    if (file === 'solution.html') return 'solution';
-    if (file === 'projects.html' || file.startsWith('project-')) return 'projects';
+    if (file === 'about.html') return 'about';
+    if (file === 'services.html') return 'services';
+    if (file === 'portfolio.html' || file.startsWith('project-')) return 'portfolio';
     if (file === 'reviews.html') return 'reviews';
+    if (file === 'faq.html') return 'faq';
     if (file === 'contact.html') return 'contact';
     return 'home';
-  }
-
-  function getWishlist() {
-    try {
-      const parsed = JSON.parse(localStorage.getItem(WISHLIST_KEY) || '[]');
-      return Array.isArray(parsed) ? parsed : [];
-    } catch {
-      return [];
-    }
-  }
-
-  function saveWishlist(list) {
-    try {
-      localStorage.setItem(WISHLIST_KEY, JSON.stringify(list));
-    } catch {}
-    syncWishlistUI();
   }
 
   function getProfile() {
@@ -84,13 +79,7 @@
     const navItemsHtml = NAV_LINKS.map((item) => {
       const isActive = item.key === activeKey;
       return `
-        <li>
-          <a href="${item.href}" class="lf-nav-link ${isActive ? 'is-active' : ''}" ${isActive ? 'aria-current="page"' : ''}>
-            <svg class="lf-nav-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${item.icon}</svg>
-            <span>${item.label}</span>
-            ${item.badge ? `<span class="lf-nav-badge">${item.badge}</span>` : ''}
-          </a>
-        </li>
+        <a href="${item.href}" class="navbar__link ${isActive ? 'active-link' : ''}" ${isActive ? 'aria-current="page"' : ''}>${item.label}</a>
       `;
     }).join('');
 
@@ -98,7 +87,7 @@
       <div class="lf-countdown-bar" role="region" aria-label="New Year Special Offer">
         <div class="lf-countdown-bar__inner">
           <span class="lf-countdown-pill">NEW YEAR OFFER</span>
-          <span class="lf-countdown-text"><strong>88% OFF</strong> All Packages (Dec 27–31) &bull; Free Custom Demo Available</span>
+          <span class="lf-countdown-text"><strong>88% OFF</strong> Website Development &amp; Brand Identity (Dec 27–31) &bull; Free Demo</span>
           <div class="lf-countdown-timer" id="lfCountdownTimer" aria-live="off">
             <span class="lf-cd-unit"><b id="lfCdDays">00</b><small>d</small></span>
             <span class="lf-cd-sep">:</span>
@@ -112,88 +101,62 @@
         </div>
       </div>
 
-      <div class="lf-header-top">
-        <div class="lf-header-top__inner">
-          <button type="button" class="lf-mobile-menu-btn" id="lfOpenDrawerBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="lfMobileDrawer">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
-              <line x1="3" y1="6" x2="21" y2="6" />
-              <line x1="3" y1="12" x2="21" y2="12" />
-              <line x1="3" y1="18" x2="21" y2="18" />
-            </svg>
-          </button>
+      <div class="navbar__container">
+        <a href="index.html" class="navbar__logo" id="navLogo" aria-label="Lawnflow Studio">
+          <img src="assets/logo-black.webp" alt="Lawnflow Studio" class="navbar__brand-logo navbar__brand-logo--dark" width="180" height="48" decoding="async" />
+          <img src="assets/logo-white.webp" alt="Lawnflow Studio" class="navbar__brand-logo navbar__brand-logo--light" width="180" height="48" decoding="async" />
+        </a>
 
-          <a href="index.html" class="lf-logo" aria-label="Lawnflow Studio Home">
-            <img src="assets/logo-black.webp" alt="Lawnflow Studio" width="160" height="43" decoding="async" />
-          </a>
+        <nav class="navbar__nav" id="navMenu" aria-label="Primary">
+          ${navItemsHtml}
+        </nav>
 
-          <div class="lf-search-wrap" role="search">
-            <svg class="lf-search-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+        <div class="navbar__actions">
+          <button type="button" class="lf-search-icon-btn" id="lfSearchOpenBtn" aria-label="Search site" aria-expanded="false" aria-controls="lfSearchModal">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="11" cy="11" r="8" />
               <line x1="21" y1="21" x2="16.65" y2="16.65" />
             </svg>
-            <input type="search" id="lfHeaderSearch" class="lf-search-input" placeholder="Search packages, projects..." autocomplete="off" aria-label="Search packages and projects" />
-            <div class="lf-search-results" id="lfSearchResults" hidden></div>
+          </button>
+
+          <div class="lf-auth-buttons" id="lfAuthBtnGroup">
+            <button type="button" class="lf-btn-login" id="lfLoginTrigger">Log In</button>
+            <button type="button" class="lf-btn-signup" id="lfSignupTrigger">Sign Up</button>
           </div>
 
-          <div class="lf-utility-actions">
-            <span class="lf-currency-pill" title="Prices in USD">
-              <span aria-hidden="true">🇺🇸</span>
-              <span>USD</span>
-            </span>
+          <button type="button" class="lf-icon-action" id="lfProfileBtn" aria-label="My Profile" aria-controls="lfAuthDialog" hidden>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+            <span class="lf-profile-status-dot" aria-hidden="true"></span>
+          </button>
 
-            <button type="button" class="lf-icon-action" id="lfWishlistBtn" aria-label="Open Wishlist" aria-controls="lfWishlistDrawer">
-              <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
-              </svg>
-              <span class="lf-badge-dot" id="lfWishlistCount" hidden>0</span>
-            </button>
-
-            <button type="button" class="lf-icon-action" id="lfProfileBtn" aria-label="Account Profile" aria-controls="lfAuthDialog">
-              <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-                <circle cx="12" cy="7" r="4" />
-              </svg>
-              <span class="lf-profile-status-dot" id="lfProfileDot" hidden></span>
-            </button>
-
-            <div class="lf-auth-buttons" id="lfAuthBtnGroup">
-              <button type="button" class="lf-btn-login" id="lfLoginTrigger">Log In</button>
-              <button type="button" class="lf-btn-signup" id="lfSignupTrigger">Sign Up</button>
-            </div>
-          </div>
+          <button type="button" class="hamburger" id="lfOpenDrawerBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="lfMobileDrawer">
+            <span></span><span></span><span></span>
+          </button>
         </div>
       </div>
-
-      <nav class="lf-main-nav" aria-label="Primary">
-        <ul class="lf-main-nav__list">
-          ${navItemsHtml}
-        </ul>
-      </nav>
     `;
   }
 
   function buildDialogsAndMobileBar(activeKey) {
-    const mobileBottomItems = NAV_LINKS.filter((l) => l.key !== 'reviews');
-    const bottomLinksHtml = mobileBottomItems
-      .map((item) => {
-        const isActive = item.key === activeKey;
-        return `
-          <a href="${item.href}" class="lf-mbar-item ${isActive ? 'is-active' : ''}" ${isActive ? 'aria-current="page"' : ''}>
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${item.icon}</svg>
-            <span>${item.label}</span>
-          </a>
-        `;
-      })
-      .join('');
+    const bottomLinksHtml = MOBILE_BAR_LINKS.map((item) => {
+      const isActive = item.key === activeKey;
+      return `
+        <a href="${item.href}" class="lf-mbar-item ${isActive ? 'is-active' : ''}" ${isActive ? 'aria-current="page"' : ''}>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${item.icon}</svg>
+          <span>${item.label}</span>
+        </a>
+      `;
+    }).join('');
 
     const drawerLinksHtml = NAV_LINKS.map((item, idx) => {
       const isActive = item.key === activeKey;
       return `
         <li style="--i:${idx}">
           <a href="${item.href}" class="lf-drawer-link ${isActive ? 'is-active' : ''}" ${isActive ? 'aria-current="page"' : ''}>
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${item.icon}</svg>
             <span>${item.label}</span>
-            ${item.badge ? `<span class="lf-nav-badge">${item.badge}</span>` : ''}
           </a>
         </li>
       `;
@@ -202,6 +165,20 @@
     const wrapper = document.createElement('div');
     wrapper.id = 'lfShellOverlays';
     wrapper.innerHTML = `
+      <!-- Search Popover Dialog (opens only when user clicks the single Search icon) -->
+      <dialog class="lf-modal-dialog" id="lfSearchModal" aria-label="Search site">
+        <div class="lf-modal-card">
+          <div class="lf-modal-head">
+            <h2>Search</h2>
+            <button type="button" class="lf-modal-close" id="lfCloseSearchBtn" aria-label="Close search">&times;</button>
+          </div>
+          <div class="lf-drawer__search">
+            <input type="search" id="lfSearchInput" class="lf-search-input" placeholder="Search services, packages, portfolio..." autocomplete="off" autofocus aria-label="Search packages and projects" />
+            <div class="lf-search-results" id="lfSearchResults"></div>
+          </div>
+        </div>
+      </dialog>
+
       <!-- Mobile Animated Navigation Drawer -->
       <dialog class="lf-drawer" id="lfMobileDrawer" aria-label="Mobile Navigation">
         <div class="lf-drawer__scroller">
@@ -212,39 +189,17 @@
               </a>
               <button type="button" class="lf-drawer__close" id="lfCloseDrawerBtn" aria-label="Close menu" autofocus>&times;</button>
             </div>
-            <div class="lf-drawer__search">
-              <input type="search" id="lfDrawerSearch" class="lf-search-input" placeholder="Search packages or projects..." aria-label="Mobile search" />
-              <div class="lf-search-results" id="lfDrawerSearchResults" hidden></div>
-            </div>
             <ul class="lf-drawer__links">
               ${drawerLinksHtml}
             </ul>
-            <div class="lf-drawer__footer">
-              <div class="lf-drawer__quick-row">
-                <button type="button" class="lf-drawer-pill-btn" id="lfDrawerWishlistBtn">Wishlist (<span id="lfDrawerWishlistCount">0</span>)</button>
-                <button type="button" class="lf-drawer-pill-btn" id="lfDrawerProfileBtn">My Profile</button>
-              </div>
-              <div class="lf-drawer__auth-row">
+            <div class="lf-drawer__footer" id="lfDrawerAuthFooter">
+              <div class="lf-drawer__auth-row" id="lfDrawerAuthButtons">
                 <button type="button" class="lf-btn-login" id="lfDrawerLoginBtn">Log In</button>
                 <button type="button" class="lf-btn-signup" id="lfDrawerSignupBtn">Sign Up</button>
               </div>
+              <button type="button" class="lf-drawer-pill-btn" id="lfDrawerProfileBtn" hidden>My Profile</button>
             </div>
           </nav>
-        </div>
-      </dialog>
-
-      <!-- Wishlist Slide-Over Dialog -->
-      <dialog class="lf-modal-dialog" id="lfWishlistDrawer" aria-label="Saved Wishlist">
-        <div class="lf-modal-card">
-          <div class="lf-modal-head">
-            <h2>Saved Wishlist</h2>
-            <button type="button" class="lf-modal-close" id="lfCloseWishlistBtn" aria-label="Close wishlist" autofocus>&times;</button>
-          </div>
-          <p class="lf-modal-sub">Save your favorite New Year 88% OFF package or project inspiration, then place your order anytime.</p>
-          <div id="lfWishlistBody" class="lf-wishlist-list"></div>
-          <div class="lf-modal-actions">
-            <a href="contact.html?action=Place+Order" class="lf-btn-signup lf-full-btn">Place Order Now &rarr;</a>
-          </div>
         </div>
       </dialog>
 
@@ -256,29 +211,30 @@
             <button type="button" class="lf-modal-close" id="lfCloseAuthBtn" aria-label="Close account modal" autofocus>&times;</button>
           </div>
 
-          <div class="lf-auth-tabs" role="tablist">
+          <div class="lf-auth-tabs" id="lfAuthTabs" role="tablist">
             <button type="button" class="lf-auth-tab is-active" data-auth-tab="signup">Sign Up</button>
             <button type="button" class="lf-auth-tab" data-auth-tab="login">Log In</button>
-            <button type="button" class="lf-auth-tab" data-auth-tab="profile">Profile</button>
+            <button type="button" class="lf-auth-tab" data-auth-tab="profile" id="lfProfileTabBtn" hidden>Profile</button>
           </div>
 
           <form id="lfSignupForm" class="lf-auth-form">
             <label>Full Name *<input type="text" name="name" required placeholder="John Henderson" /></label>
             <label>Business Name *<input type="text" name="business" required placeholder="Henderson Lawn Care LLC" /></label>
             <label>Email Address *<input type="email" name="email" required placeholder="john@company.com" /></label>
-            <label>Package Interest
+            <label>Password *<input type="password" name="password" required minlength="6" placeholder="Create password" /></label>
+            <label>Service Interest
               <select name="package">
-                <option value="Basic / Starter Landing Page ($18 — 3 Days)">Basic / Starter — $18 (3 Days)</option>
-                <option value="Standard Growth Website ($30 — 7 Days)" selected>Standard — $30 (7 Days)</option>
-                <option value="Premium Pro Business Site ($60 — 7 Days)">Premium — $60 (7 Days)</option>
+                <option value="Basic / Starter ($18 — 3 Days)">Website Development — Basic ($18 • 3 Days)</option>
+                <option value="Standard Growth ($30 — 7 Days)" selected>Website + Brand Identity — Standard ($30 • 7 Days)</option>
+                <option value="Premium Pro ($60 — 7 Days)">Full Website + Brand Identity — Premium ($60 • 7 Days)</option>
               </select>
             </label>
-            <button type="submit" class="lf-btn-signup lf-full-btn">Create Free Account &amp; Continue &rarr;</button>
+            <button type="submit" class="lf-btn-signup lf-full-btn">Sign Up &amp; Save Account &rarr;</button>
           </form>
 
           <form id="lfLoginForm" class="lf-auth-form" hidden>
             <label>Email Address *<input type="email" name="email" required placeholder="you@company.com" /></label>
-            <label>Business Name (Optional)<input type="text" name="business" placeholder="Your Lawn Care Co." /></label>
+            <label>Password *<input type="password" name="password" required minlength="6" placeholder="Your password" /></label>
             <button type="submit" class="lf-btn-signup lf-full-btn">Log In &rarr;</button>
           </form>
 
@@ -317,37 +273,35 @@
 
     function update() {
       const diff = Math.max(0, OFFER_DEADLINE - Date.now());
-      const days = Math.floor(diff / 86400000);
-      const hours = Math.floor((diff % 86400000) / 3600000);
-      const mins = Math.floor((diff % 3600000) / 60000);
-      const secs = Math.floor((diff % 60000) / 1000);
-      tickUnit(dEl, days);
-      tickUnit(hEl, hours);
-      tickUnit(mEl, mins);
-      tickUnit(sEl, secs);
+      tickUnit(dEl, Math.floor(diff / 86400000));
+      tickUnit(hEl, Math.floor((diff % 86400000) / 3600000));
+      tickUnit(mEl, Math.floor((diff % 3600000) / 60000));
+      tickUnit(sEl, Math.floor((diff % 60000) / 1000));
     }
 
     update();
     setInterval(update, 1000);
   }
 
-  function setupSearch(inputId, resultsId) {
-    const input = document.getElementById(inputId);
-    const box = document.getElementById(resultsId);
-    if (!input || !box) return;
+  function setupSearch() {
+    const openBtn = document.getElementById('lfSearchOpenBtn');
+    const modal = document.getElementById('lfSearchModal');
+    const closeBtn = document.getElementById('lfCloseSearchBtn');
+    const input = document.getElementById('lfSearchInput');
+    const box = document.getElementById('lfSearchResults');
+    if (!openBtn || !modal || !input || !box) return;
 
     function render(query) {
       const q = query.trim().toLowerCase();
-      if (!q) {
-        box.hidden = true;
-        box.innerHTML = '';
-        return;
-      }
-      const matches = SEARCH_ITEMS.filter((item) => item.title.toLowerCase().includes(q)).slice(0, 6);
+      const matches = (q
+        ? SEARCH_ITEMS.filter((item) => item.title.toLowerCase().includes(q) || item.tag.toLowerCase().includes(q))
+        : SEARCH_ITEMS.slice(0, 6));
+
       if (matches.length === 0) {
-        box.innerHTML = '<div class="lf-search-empty">No matching packages or projects.</div>';
+        box.innerHTML = '<div class="lf-search-empty">No matching pages, packages, or projects.</div>';
       } else {
         box.innerHTML = matches
+          .slice(0, 8)
           .map(
             (m) => `
             <a href="${m.url}" class="lf-search-item">
@@ -357,101 +311,60 @@
           )
           .join('');
       }
-      box.hidden = false;
     }
 
+    openBtn.addEventListener('click', () => {
+      render(input.value);
+      modal.showModal();
+      openBtn.setAttribute('aria-expanded', 'true');
+      setTimeout(() => input.focus(), 40);
+    });
+
+    function closeSearch() {
+      if (modal.open) modal.close();
+      openBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    if (closeBtn) closeBtn.addEventListener('click', closeSearch);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeSearch();
+    });
+    modal.addEventListener('close', () => openBtn.setAttribute('aria-expanded', 'false'));
     input.addEventListener('input', () => render(input.value));
-    input.addEventListener('focus', () => {
-      if (input.value.trim()) render(input.value);
-    });
-    document.addEventListener('click', (e) => {
-      if (!input.contains(e.target) && !box.contains(e.target)) {
-        box.hidden = true;
-      }
-    });
-  }
-
-  function syncWishlistUI() {
-    const list = getWishlist();
-    const countEl = document.getElementById('lfWishlistCount');
-    const drawerCountEl = document.getElementById('lfDrawerWishlistCount');
-    const bodyEl = document.getElementById('lfWishlistBody');
-
-    if (countEl) {
-      countEl.textContent = String(list.length);
-      countEl.hidden = list.length === 0;
-    }
-    if (drawerCountEl) {
-      drawerCountEl.textContent = String(list.length);
-    }
-
-    document.querySelectorAll('[data-wishlist-id]').forEach((btn) => {
-      const id = btn.getAttribute('data-wishlist-id');
-      const saved = list.some((item) => item.id === id);
-      btn.classList.toggle('is-saved', saved);
-      btn.setAttribute('aria-pressed', saved ? 'true' : 'false');
-      const label = btn.querySelector('[data-wishlist-label]');
-      if (label) label.textContent = saved ? 'Saved' : 'Save';
-    });
-
-    if (bodyEl) {
-      if (list.length === 0) {
-        bodyEl.innerHTML = '<p class="lf-wishlist-empty">Your wishlist is empty. Tap the heart icon on any package or project to save it here.</p>';
-      } else {
-        bodyEl.innerHTML = list
-          .map(
-            (item) => `
-            <div class="lf-wishlist-row">
-              <div>
-                <strong>${escapeHtml(item.name)}</strong>
-                <div class="lf-wishlist-meta">${escapeHtml(item.meta || 'New Year 88% OFF')}</div>
-              </div>
-              <div class="lf-wishlist-row-actions">
-                <a href="${escapeHtml(item.url || 'contact.html?action=Place+Order')}" class="lf-mini-order-btn">Order</a>
-                <button type="button" class="lf-mini-remove-btn" data-remove-wishlist="${escapeHtml(item.id)}" aria-label="Remove ${escapeHtml(item.name)}">&times;</button>
-              </div>
-            </div>`
-          )
-          .join('');
-
-        bodyEl.querySelectorAll('[data-remove-wishlist]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const id = btn.getAttribute('data-remove-wishlist');
-            saveWishlist(getWishlist().filter((x) => x.id !== id));
-          });
-        });
-      }
-    }
   }
 
   function syncProfileUI() {
     const profile = getProfile();
-    const dot = document.getElementById('lfProfileDot');
+    const isLoggedIn = Boolean(profile && profile.email);
+    const authButtons = document.getElementById('lfAuthBtnGroup');
+    const profileBtn = document.getElementById('lfProfileBtn');
+    const profileTabBtn = document.getElementById('lfProfileTabBtn');
+    const drawerAuthButtons = document.getElementById('lfDrawerAuthButtons');
+    const drawerProfileBtn = document.getElementById('lfDrawerProfileBtn');
     const panel = document.getElementById('lfProfilePanel');
-    const loginBtn = document.getElementById('lfLoginTrigger');
-    const signupBtn = document.getElementById('lfSignupTrigger');
 
-    if (dot) dot.hidden = !profile;
-    if (loginBtn && signupBtn) {
-      if (profile) {
-        loginBtn.textContent = profile.name ? profile.name.split(' ')[0] : 'Account';
-        signupBtn.textContent = 'Place Order';
-      } else {
-        loginBtn.textContent = 'Log In';
-        signupBtn.textContent = 'Sign Up';
+    // Show Log In / Sign Up when signed out; show User Icon ONLY when signed up / signed in
+    if (authButtons) authButtons.hidden = isLoggedIn;
+    if (profileBtn) {
+      profileBtn.hidden = !isLoggedIn;
+      if (isLoggedIn) {
+        profileBtn.setAttribute('title', `${profile.name || profile.email} — My Profile`);
       }
     }
+    if (profileTabBtn) profileTabBtn.hidden = !isLoggedIn;
+    if (drawerAuthButtons) drawerAuthButtons.hidden = isLoggedIn;
+    if (drawerProfileBtn) drawerProfileBtn.hidden = !isLoggedIn;
 
     if (panel) {
-      if (!profile) {
-        panel.innerHTML = '<p>You are not signed in yet. Use <strong>Sign Up</strong> or <strong>Log In</strong> above to save your details for fast ordering.</p>';
+      if (!isLoggedIn) {
+        panel.innerHTML = '';
       } else {
         panel.innerHTML = `
           <div class="lf-profile-box">
             <p><strong>Name:</strong> ${escapeHtml(profile.name || 'Lawn Care Pro')}</p>
             <p><strong>Business:</strong> ${escapeHtml(profile.business || 'Not specified')}</p>
             <p><strong>Email:</strong> ${escapeHtml(profile.email)}</p>
-            ${profile.package ? `<p><strong>Selected Package:</strong> ${escapeHtml(profile.package)}</p>` : ''}
+            ${profile.package ? `<p><strong>Package:</strong> ${escapeHtml(profile.package)}</p>` : ''}
           </div>
           <div class="lf-profile-actions">
             <a href="contact.html?action=Place+Order" class="lf-btn-signup lf-full-btn">Place Order Now &rarr;</a>
@@ -460,7 +373,10 @@
         `;
         const logoutBtn = document.getElementById('lfLogoutBtn');
         if (logoutBtn) {
-          logoutBtn.addEventListener('click', () => saveProfile(null));
+          logoutBtn.addEventListener('click', () => {
+            saveProfile(null);
+            switchAuthTab('login');
+          });
         }
       }
     }
@@ -513,22 +429,14 @@
       }
     });
 
-    const dWish = document.getElementById('lfDrawerWishlistBtn');
     const dProf = document.getElementById('lfDrawerProfileBtn');
     const dLogin = document.getElementById('lfDrawerLoginBtn');
     const dSignup = document.getElementById('lfDrawerSignupBtn');
-    const wishDialog = document.getElementById('lfWishlistDrawer');
 
-    if (dWish && wishDialog) {
-      dWish.addEventListener('click', () => {
-        closeDrawer();
-        setTimeout(() => wishDialog.showModal(), 250);
-      });
-    }
     if (dProf) {
       dProf.addEventListener('click', () => {
         closeDrawer();
-        setTimeout(() => openAuthDialog(getProfile() ? 'profile' : 'login'), 250);
+        setTimeout(() => openAuthDialog('profile'), 250);
       });
     }
     if (dLogin) {
@@ -603,18 +511,7 @@
     }
   }
 
-  function setupDialogs() {
-    const wishlistDrawer = document.getElementById('lfWishlistDrawer');
-    const wishlistBtn = document.getElementById('lfWishlistBtn');
-    const closeWishlist = document.getElementById('lfCloseWishlistBtn');
-    if (wishlistBtn && wishlistDrawer) {
-      wishlistBtn.addEventListener('click', () => wishlistDrawer.showModal());
-      if (closeWishlist) closeWishlist.addEventListener('click', () => wishlistDrawer.close());
-      wishlistDrawer.addEventListener('click', (e) => {
-        if (e.target === wishlistDrawer) wishlistDrawer.close();
-      });
-    }
-
+  function setupAuthDialog() {
     const authDialog = document.getElementById('lfAuthDialog');
     const closeAuth = document.getElementById('lfCloseAuthBtn');
     const profileBtn = document.getElementById('lfProfileBtn');
@@ -627,17 +524,9 @@
         if (e.target === authDialog) authDialog.close();
       });
     }
-    if (profileBtn) profileBtn.addEventListener('click', () => openAuthDialog(getProfile() ? 'profile' : 'login'));
-    if (loginBtn) loginBtn.addEventListener('click', () => openAuthDialog(getProfile() ? 'profile' : 'login'));
-    if (signupBtn) {
-      signupBtn.addEventListener('click', () => {
-        if (getProfile()) {
-          window.location.href = 'contact.html?action=Place+Order';
-        } else {
-          openAuthDialog('signup');
-        }
-      });
-    }
+    if (profileBtn) profileBtn.addEventListener('click', () => openAuthDialog('profile'));
+    if (loginBtn) loginBtn.addEventListener('click', () => openAuthDialog('login'));
+    if (signupBtn) signupBtn.addEventListener('click', () => openAuthDialog('signup'));
 
     document.querySelectorAll('.lf-auth-tab').forEach((tab) => {
       tab.addEventListener('click', () => switchAuthTab(tab.getAttribute('data-auth-tab')));
@@ -656,10 +545,10 @@
           business: String(fd.get('business') || '').trim(),
           email: String(fd.get('email') || '').trim(),
           package: String(fd.get('package') || '').trim(),
+          savedAt: new Date().toISOString(),
         };
         saveProfile(profile);
 
-        // Notify team inbox silently
         try {
           fetch('https://formsubmit.co/ajax/lawnflowstudio@gmail.com', {
             method: 'POST',
@@ -675,7 +564,7 @@
         } catch {}
 
         if (feedback) {
-          feedback.textContent = 'Account created! Redirecting to your profile...';
+          feedback.textContent = 'Account saved! Your profile icon is now active in the header.';
           feedback.hidden = false;
         }
         setTimeout(() => switchAuthTab('profile'), 450);
@@ -687,38 +576,21 @@
         e.preventDefault();
         const fd = new FormData(loginForm);
         const email = String(fd.get('email') || '').trim();
-        const business = String(fd.get('business') || '').trim();
         const existing = getProfile();
         saveProfile({
           name: existing?.name || email.split('@')[0],
-          business: business || existing?.business || 'Lawn Care Business',
+          business: existing?.business || 'Lawn Care Business',
           email,
           package: existing?.package || '',
+          savedAt: new Date().toISOString(),
         });
-        switchAuthTab('profile');
+        if (feedback) {
+          feedback.textContent = 'Signed in! Your profile icon is now active.';
+          feedback.hidden = false;
+        }
+        setTimeout(() => switchAuthTab('profile'), 350);
       });
     }
-  }
-
-  function setupWishlistButtons() {
-    document.addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-wishlist-id]');
-      if (!btn) return;
-      e.preventDefault();
-      const id = btn.getAttribute('data-wishlist-id');
-      const name = btn.getAttribute('data-wishlist-name') || 'Lawnflow Package';
-      const meta = btn.getAttribute('data-wishlist-meta') || '';
-      const url = btn.getAttribute('data-wishlist-url') || 'contact.html?action=Place+Order';
-
-      const list = getWishlist();
-      const exists = list.some((item) => item.id === id);
-      if (exists) {
-        saveWishlist(list.filter((item) => item.id !== id));
-      } else {
-        list.unshift({ id, name, meta, url });
-        saveWishlist(list);
-      }
-    });
   }
 
   function hydrateContactQueryParams() {
@@ -750,19 +622,16 @@
     const activeKey = getCurrentPageKey();
     const header = document.getElementById('navbar');
     if (header) {
-      header.className = 'lf-site-header';
+      header.className = 'navbar lf-one-line-header';
       header.innerHTML = buildHeaderMarkup(activeKey);
     }
 
     buildDialogsAndMobileBar(activeKey);
     startCountdown();
-    setupSearch('lfHeaderSearch', 'lfSearchResults');
-    setupSearch('lfDrawerSearch', 'lfDrawerSearchResults');
+    setupSearch();
     setupMobileDrawer();
     setupMobileBottomBar();
-    setupDialogs();
-    setupWishlistButtons();
-    syncWishlistUI();
+    setupAuthDialog();
     syncProfileUI();
     hydrateContactQueryParams();
   }

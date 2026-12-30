@@ -254,25 +254,12 @@ body:hover .cursor-dot {
   margin-top: 12px;
 }
 
-/* ─── NEW YEAR COUNTDOWN + 2-ROW HEADER + ANIMATED MOBILE BAR ─── */
-.lf-site-header {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 1000;
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border-bottom: 1px solid rgba(17, 17, 17, 0.08);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
-}
-
+/* ─── NEW YEAR COUNTDOWN + 1-LINE HEADER + SEARCH ICON + ANIMATED MOBILE BAR ─── */
 .lf-countdown-bar {
   background: #111111;
   color: #ffffff;
   padding: 6px 14px;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
 }
 
 .lf-countdown-bar__inner {
@@ -289,7 +276,7 @@ body:hover .cursor-dot {
   background: #88EE94;
   color: #111111;
   font-weight: 800;
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   letter-spacing: 0.06em;
   padding: 2px 9px;
   border-radius: 999px;
@@ -317,7 +304,7 @@ body:hover .cursor-dot {
 }
 
 .lf-cd-unit b {
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   color: #88EE94;
   display: inline-block;
 }
@@ -334,7 +321,7 @@ body:hover .cursor-dot {
 }
 
 .lf-cd-unit small {
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   color: #d1d5db;
 }
 
@@ -347,75 +334,152 @@ body:hover .cursor-dot {
   background: #ffffff;
   color: #111111;
   font-weight: 800;
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   padding: 3px 11px;
   border-radius: 999px;
   text-decoration: none;
-  transition: background-color 0.2s ease, transform 0.2s ease;
+  transition: background-color 0.2s ease;
 }
 
 .lf-countdown-cta:hover {
   background: #88EE94;
 }
 
-.lf-header-top {
-  border-bottom: 1px solid rgba(17, 17, 17, 0.06);
+.lf-one-line-header .navbar__container {
+  padding: 13px 24px;
+  gap: 20px;
 }
 
-.lf-header-top__inner {
-  max-width: 1240px;
-  margin: 0 auto;
-  padding: 10px 24px;
+.lf-one-line-header .navbar__nav {
+  gap: 18px;
+}
+
+.lf-one-line-header .navbar__actions {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
+  gap: 10px;
+  flex-shrink: 0;
 }
 
-.lf-logo img {
-  height: 36px;
-  width: auto;
-  display: block;
-}
-
-.lf-mobile-menu-btn {
-  display: none;
+.lf-search-icon-btn,
+.lf-icon-action {
+  position: relative;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
   border: 1px solid rgba(17, 17, 17, 0.14);
   background: #ffffff;
   color: #111111;
   cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
-.lf-search-wrap {
-  position: relative;
-  flex: 1 1 320px;
-  max-width: 440px;
+.lf-search-icon-btn:hover,
+.lf-search-icon-btn:focus-visible,
+.lf-icon-action:hover,
+.lf-icon-action:focus-visible {
+  background: #f3f4f6;
+  border-color: #111111;
+  outline: none;
 }
 
-.lf-search-icon {
+.navbar.dark-nav .lf-search-icon-btn,
+.navbar.dark-nav .lf-icon-action {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+.lf-profile-status-dot {
   position: absolute;
-  left: 14px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: #6b7280;
-  pointer-events: none;
+  bottom: 2px;
+  right: 2px;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: #16a34a;
+  border: 2px solid #ffffff;
+}
+
+.lf-auth-buttons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lf-auth-buttons[hidden],
+.lf-icon-action[hidden],
+.lf-drawer-pill-btn[hidden],
+.lf-drawer__auth-row[hidden] {
+  display: none !important;
+}
+
+.lf-btn-login {
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1.5px solid #d1d5db;
+  background: #ffffff;
+  color: #111111;
+  font-weight: 700;
+  font-size: 0.84rem;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.lf-btn-login:hover {
+  border-color: #111111;
+  background: #f9fafb;
+}
+
+.lf-btn-signup {
+  padding: 8px 16px;
+  border-radius: 10px;
+  border: 1.5px solid #111111;
+  background: #111111;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.84rem;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.lf-btn-signup:hover {
+  background: #88EE94;
+  color: #111111;
+}
+
+.navbar.dark-nav .lf-btn-login {
+  background: transparent;
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.navbar.dark-nav .lf-btn-signup {
+  background: #88EE94;
+  color: #111111;
+  border-color: #88EE94;
 }
 
 .lf-search-input {
   width: 100%;
-  padding: 9px 14px 9px 40px;
-  border-radius: 999px;
+  padding: 10px 14px;
+  border-radius: 12px;
   border: 1.5px solid #e5e7eb;
   background: #f9fafb;
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   color: #111111;
   outline: none;
-  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .lf-search-input:focus {
@@ -425,16 +489,12 @@ body:hover .cursor-dot {
 }
 
 .lf-search-results {
-  position: absolute;
-  top: calc(100% + 6px);
-  left: 0;
-  right: 0;
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
-  border-radius: 14px;
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.12);
-  padding: 6px;
-  z-index: 1200;
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 46dvh;
+  overflow-y: auto;
 }
 
 .lf-search-item {
@@ -468,207 +528,6 @@ body:hover .cursor-dot {
   padding: 10px 12px;
   color: #6b7280;
   font-size: 0.85rem;
-}
-
-.lf-utility-actions {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-shrink: 0;
-}
-
-.lf-currency-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 11px;
-  border-radius: 999px;
-  border: 1px solid #e5e7eb;
-  background: #ffffff;
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: #111111;
-}
-
-.lf-icon-action {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 999px;
-  border: 1px solid #e5e7eb;
-  background: #ffffff;
-  color: #111111;
-  cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
-}
-
-.lf-icon-action:hover,
-.lf-icon-action:focus-visible {
-  background: #f3f4f6;
-  border-color: #111111;
-  outline: none;
-}
-
-.lf-badge-dot {
-  position: absolute;
-  top: -4px;
-  right: -4px;
-  min-width: 18px;
-  height: 18px;
-  padding: 0 5px;
-  border-radius: 999px;
-  background: #dc2626;
-  color: #ffffff;
-  font-size: 0.68rem;
-  font-weight: 800;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.lf-profile-status-dot {
-  position: absolute;
-  bottom: 2px;
-  right: 2px;
-  width: 9px;
-  height: 9px;
-  border-radius: 999px;
-  background: #16a34a;
-  border: 2px solid #ffffff;
-}
-
-.lf-auth-buttons {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.lf-btn-login {
-  padding: 8px 15px;
-  border-radius: 10px;
-  border: 1.5px solid #d1d5db;
-  background: #ffffff;
-  color: #111111;
-  font-weight: 700;
-  font-size: 0.86rem;
-  cursor: pointer;
-  text-decoration: none;
-  transition: border-color 0.2s ease, background-color 0.2s ease;
-}
-
-.lf-btn-login:hover {
-  border-color: #111111;
-  background: #f9fafb;
-}
-
-.lf-btn-signup {
-  padding: 9px 17px;
-  border-radius: 10px;
-  border: 1.5px solid #111111;
-  background: #111111;
-  color: #ffffff;
-  font-weight: 700;
-  font-size: 0.86rem;
-  cursor: pointer;
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
-}
-
-.lf-btn-signup:hover {
-  background: #88EE94;
-  color: #111111;
-}
-
-.lf-main-nav {
-  max-width: 1240px;
-  margin: 0 auto;
-  padding: 6px 24px;
-}
-
-.lf-main-nav__list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-}
-
-.lf-nav-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 7px 14px;
-  border-radius: 999px;
-  text-decoration: none;
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: #374151;
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-.lf-nav-link:hover,
-.lf-nav-link:focus-visible {
-  background: #f3f4f6;
-  color: #111111;
-  outline: none;
-}
-
-.lf-nav-link.is-active,
-.lf-nav-link[aria-current="page"] {
-  background: #111111;
-  color: #ffffff;
-}
-
-.lf-nav-badge {
-  font-size: 0.68rem;
-  font-weight: 800;
-  padding: 1px 7px;
-  border-radius: 999px;
-  background: #ecfdf5;
-  color: #15803d;
-  border: 1px solid #bbf7d0;
-}
-
-.lf-nav-link[aria-current="page"] .lf-nav-badge {
-  background: #88EE94;
-  color: #111111;
-  border-color: transparent;
-}
-
-/* Wishlist toggle button on pricing & project cards */
-.lf-save-wish-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 5px 11px;
-  border-radius: 999px;
-  border: 1px solid #e5e7eb;
-  background: #ffffff;
-  color: #374151;
-  font-size: 0.76rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.lf-save-wish-btn:hover,
-.lf-save-wish-btn.is-saved {
-  border-color: #dc2626;
-  color: #dc2626;
-  background: #fef2f2;
-}
-
-.lf-save-wish-btn.is-saved svg {
-  fill: #dc2626;
 }
 
 /* Mobile Animated Drawer (<dialog> + scroll snap) */
@@ -1044,7 +903,7 @@ body:hover .cursor-dot {
 
 /* Sub-page common layout */
 .lf-page-main {
-  padding-top: 158px;
+  padding-top: 126px;
   padding-bottom: 90px;
   min-height: 75vh;
   background: #f5f7f2;
@@ -1144,28 +1003,26 @@ body:hover .cursor-dot {
   gap: 10px;
 }
 
-@media (max-width: 960px) {
-  .lf-search-wrap,
-  .lf-currency-pill,
+@media (max-width: 1024px) {
   .lf-auth-buttons,
-  .lf-main-nav {
+  .lf-one-line-header .navbar__nav {
     display: none;
   }
 
-  .lf-mobile-menu-btn {
-    display: inline-flex;
+  .lf-one-line-header .hamburger {
+    display: flex;
   }
 
   .lf-mobile-bottom-bar {
     display: block;
   }
 
-  .lf-header-top__inner {
-    padding: 9px 16px;
+  .lf-one-line-header .navbar__container {
+    padding: 10px 16px;
   }
 
   .lf-page-main {
-    padding-top: 132px;
+    padding-top: 120px;
     padding-bottom: 110px;
   }
 
@@ -1350,7 +1207,7 @@ body:hover .cursor-dot {
   display: flex;
   align-items: center;
   overflow: hidden;
-  padding-top: 162px;
+  padding-top: 120px;
 }
 
 .hero__container {
