@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up &amp; Start Your Project | LawnFlow Studio</title>
+  <meta name="description" content="Sign up and book a meeting with LawnFlow Studio to build your lawn care brand identity and website." />
+  <link rel="icon" type="image/png" href="assets/favicon.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar lf-one-line-header" id="navbar"></header>
+
+  <main class="lf-page-main">
+    <div class="lf-page-container" style="max-width: 720px;">
+      <div class="lf-page-hero" style="margin-bottom: 28px;">
+        <span class="lf-page-eyebrow">STEP 1: SIGN UP &amp; BOOK A MEETING</span>
+        <h1 class="lf-page-title">Start Your Project With LawnFlow Studio</h1>
+        <p class="lf-page-sub">
+          Create your account, tell us what you need, pay 20% to start, and we build your lawn care brand identity and website.
+        </p>
+      </div>
+
+      <div class="contact-demo-form-wrap" style="max-width: 100%;">
+        <form id="pageSignupForm" class="contact-demo-form" autocomplete="on">
+          <div class="demo-field-group">
+            <label class="demo-field-label" for="signupName">Your Name *</label>
+            <input type="text" class="demo-field-input" id="signupName" name="name" placeholder="e.g. John Henderson" required />
+          </div>
+
+          <div class="demo-field-group">
+            <label class="demo-field-label" for="signupBusiness">Business Name *</label>
+            <input type="text" class="demo-field-input" id="signupBusiness" name="business" placeholder="e.g. Henderson Lawn Care LLC" required />
+          </div>
+
+          <div class="demo-field-group">
+            <label class="demo-field-label" for="signupEmail">Email Address *</label>
+            <input type="email" class="demo-field-input" id="signupEmail" name="email" placeholder="e.g. john@hendersonlawn.com" required />
+          </div>
+
+          <div class="demo-field-group">
+            <label class="demo-field-label" for="signupPassword">Password *</label>
+            <input type="password" class="demo-field-input" id="signupPassword" name="password" minlength="6" placeholder="Create a password (min 6 characters)" required />
+          </div>
+
+          <div class="demo-field-group">
+            <label class="demo-field-label" for="signupPackage">Choose Package *</label>
+            <select class="demo-field-input demo-field-select" id="signupPackage" name="package">
+              <option value="Basic / Starter ($18 — 3 Days)">Basic / Starter — $18 (reg. $150) • 3 Days</option>
+              <option value="Standard Growth ($30 — 7 Days)" selected>Standard — $30 (reg. $250) • 7 Days</option>
+              <option value="Premium Pro ($60 — 7 Days)">Premium — $60 (reg. $500) • 7 Days</option>
+            </select>
+          </div>
+
+          <div class="demo-field-group">
+            <label class="demo-field-label" for="signupBrief">Tell us what you need *</label>
+            <textarea class="demo-field-input demo-field-textarea" id="signupBrief" name="brief" rows="3" placeholder="Brand identity, fresh website, or website redesign—plus your services and cities..." required></textarea>
+          </div>
+
+          <button type="submit" class="demo-submit-btn" id="pageSignupBtn">
+            <span>Sign up and book a meeting &rarr;</span>
+          </button>
+
+          <div id="pageSignupSuccess" style="display:none; text-align:center; padding:14px 12px; background:#dcfce7; border-radius:12px; margin-top:10px; color:#15803d; font-weight:700;"></div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__container">
+      <div class="site-footer__bottom">
+        <p class="footer-copyright-text">&copy; 2026 Lawnflow Studio. <a href="index.html" style="color:#111;">Home</a> &bull; <a href="about.html" style="color:#111;">About</a> &bull; <a href="services.html" style="color:#111;">Services</a> &bull; <a href="portfolio.html" style="color:#111;">Portfolio</a> &bull; <a href="reviews.html" style="color:#111;">Reviews</a> &bull; <a href="faq.html" style="color:#111;">FAQ</a> &bull; <a href="contact.html" style="color:#111;">Contact</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script defer src="site-shell.js"></script>
+</body>
+</html>

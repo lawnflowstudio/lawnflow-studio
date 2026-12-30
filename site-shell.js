@@ -71,7 +71,7 @@
     try {
       if (profile) localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
       else localStorage.removeItem(PROFILE_KEY);
-    } catch {}
+    } catch { }
     syncProfileUI();
   }
 
@@ -528,14 +528,6 @@
     if (loginBtn) loginBtn.addEventListener('click', () => openAuthDialog('login'));
     if (signupBtn) signupBtn.addEventListener('click', () => openAuthDialog('signup'));
 
-    document.addEventListener('click', (e) => {
-      const trigger = e.target.closest('[data-open-auth]');
-      if (!trigger) return;
-      e.preventDefault();
-      const mode = trigger.getAttribute('data-open-auth') || 'signup';
-      openAuthDialog(getProfile() && mode === 'profile' ? 'profile' : mode);
-    });
-
     document.querySelectorAll('.lf-auth-tab').forEach((tab) => {
       tab.addEventListener('click', () => switchAuthTab(tab.getAttribute('data-auth-tab')));
     });
@@ -568,8 +560,8 @@
               email: profile.email,
               package_interest: profile.package,
             }),
-          }).catch(() => {});
-        } catch {}
+          }).catch(() => { });
+        } catch { }
 
         if (feedback) {
           feedback.textContent = 'Account saved! Your profile icon is now active in the header.';
@@ -626,6 +618,46 @@
     }
   }
 
+  function setupPageSignupForm() {
+    const form = document.getElementById('pageSignupForm');
+    const successBox = document.getElementById('pageSignupSuccess');
+    if (!form) return;
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      const profile = {
+        name: String(fd.get('name') || '').trim(),
+        business: String(fd.get('business') || '').trim(),
+        email: String(fd.get('email') || '').trim(),
+        package: String(fd.get('package') || '').trim(),
+        brief: String(fd.get('brief') || '').trim(),
+        savedAt: new Date().toISOString(),
+      };
+      saveProfile(profile);
+
+      try {
+        fetch('https://formsubmit.co/ajax/lawnflowstudio@gmail.com', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            _subject: `🌿 New Project Sign Up: ${profile.business} (${profile.name})`,
+            name: profile.name,
+            business_name: profile.business,
+            email: profile.email,
+            package: profile.package,
+            brief: profile.brief,
+          }),
+        }).catch(() => {});
+      } catch {}
+
+      if (successBox) {
+        successBox.style.display = 'block';
+        successBox.innerHTML = `Account saved for <strong>${escapeHtml(profile.business)}</strong>! Your profile icon is now active in the header, and our team received your project details.`;
+      }
+    });
+  }
+
   function initShell() {
     const activeKey = getCurrentPageKey();
     const header = document.getElementById('navbar');
@@ -640,6 +672,7 @@
     setupMobileDrawer();
     setupMobileBottomBar();
     setupAuthDialog();
+    setupPageSignupForm();
     syncProfileUI();
     hydrateContactQueryParams();
   }
