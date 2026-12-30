@@ -8,8 +8,8 @@ const staticDirectories = ['assets', 'Protfolio'];
 const staticFiles = [
   'main.js',
   'site-shell.js',
+  'portfolio-data.js',
   'style.css',
-  'hero-tailwind.css',
   'robots.txt',
   '_headers',
   'favicon.png',
