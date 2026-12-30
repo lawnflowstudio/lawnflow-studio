@@ -528,6 +528,14 @@
     if (loginBtn) loginBtn.addEventListener('click', () => openAuthDialog('login'));
     if (signupBtn) signupBtn.addEventListener('click', () => openAuthDialog('signup'));
 
+    document.addEventListener('click', (e) => {
+      const trigger = e.target.closest('[data-open-auth]');
+      if (!trigger) return;
+      e.preventDefault();
+      const mode = trigger.getAttribute('data-open-auth') || 'signup';
+      openAuthDialog(getProfile() && mode === 'profile' ? 'profile' : mode);
+    });
+
     document.querySelectorAll('.lf-auth-tab').forEach((tab) => {
       tab.addEventListener('click', () => switchAuthTab(tab.getAttribute('data-auth-tab')));
     });

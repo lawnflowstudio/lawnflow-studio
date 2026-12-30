@@ -9,6 +9,7 @@ const staticFiles = [
   'main.js',
   'site-shell.js',
   'style.css',
+  'hero-tailwind.css',
   'robots.txt',
   '_headers',
   'favicon.png',

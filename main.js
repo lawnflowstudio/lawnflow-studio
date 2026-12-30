@@ -86,13 +86,24 @@ if (window.matchMedia('(pointer: fine)').matches) {
 function initHeroAnimations() {
   const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
-  tl.from('#heroBadge',         { opacity: 0, y: 20, duration: 0.6 })
-    .from('#heroHeadline',      { opacity: 0, y: 35, duration: 0.7 }, '-=0.4')
-    .from('#heroSub',           { opacity: 0, y: 20, duration: 0.6 }, '-=0.4')
-    .from('#heroActions',       { opacity: 0, y: 20, duration: 0.5 }, '-=0.35')
-    .from('#heroVisual',        { opacity: 0, x: 40, duration: 0.8, ease: 'power4.out' }, '-=0.5')
-    .from('#heroCta',           { scale: 0, opacity: 0, duration: 0.6, ease: 'back.out(1.8)' }, '-=0.4')
-    .from('#heroScrollExplore', { opacity: 0, y: 25, duration: 0.6 }, '-=0.3');
+  if (document.getElementById('heroBadge')) {
+    tl.from('#heroBadge', { opacity: 0, y: 16, duration: 0.5 });
+  }
+  if (document.getElementById('heroHeadline')) {
+    tl.from('#heroHeadline', { opacity: 0, y: 24, duration: 0.6 }, '-=0.35');
+  }
+  if (document.getElementById('heroSub')) {
+    tl.from('#heroSub', { opacity: 0, y: 18, duration: 0.55 }, '-=0.35');
+  }
+  if (document.getElementById('heroActions')) {
+    tl.from('#heroActions', { opacity: 0, y: 16, duration: 0.5 }, '-=0.35');
+  }
+  if (document.getElementById('heroVisual')) {
+    tl.from('#heroVisual', { opacity: 0, x: 30, duration: 0.7, ease: 'power4.out' }, '-=0.45');
+  }
+  if (document.getElementById('heroHowItWorks')) {
+    tl.from('#heroHowItWorks', { opacity: 0, y: 20, duration: 0.6 }, '-=0.35');
+  }
 
   // Spinning circular CTA with rounded text animation
   const circleSvg = document.querySelector('#heroCta .circle-text-svg');

@@ -57,6 +57,7 @@
   <link rel="icon" type="image/png" href="assets/favicon.webp" />
   <link rel="apple-touch-icon" href="assets/favicon.webp" />
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="hero-tailwind.css" />
 </head>
 
 <body>
@@ -76,249 +77,233 @@
   <!-- NAVBAR (Populated cleanly by site-shell.js with New Year Countdown, Search, Wishlist, Profile, Sign Up / Log In & Main Menu) -->
   <header class="lf-site-header" id="navbar"></header>
 
-  <!-- HERO SECTION -->
-  <section class="hero" id="home">
-    <!-- Subtle squircle tile background grid matching reference -->
-    <div class="hero__squircle-grid" aria-hidden="true"></div>
+  <!-- HERO SECTION (Redesigned with HTML + Tailwind CSS) -->
+  <section id="home" class="relative overflow-hidden bg-[#F7F9F4] text-[#10231A] pt-36 pb-16 sm:pt-40 sm:pb-20 lg:pt-44 lg:pb-24">
+    <div class="mx-auto max-w-[1240px] px-6 sm:px-8">
+      <!-- Top Hero Grid: Text & Buttons Left, Website Mockup Images Right -->
+      <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
+        <div class="lg:col-span-6">
+          <p id="heroBadge" class="mb-4 text-sm font-semibold tracking-wide text-[#1FA855] sm:text-base">
+            Welcome to LawnFlow Studio
+          </p>
 
-    <div class="hero__container">
-      <div class="hero__content">
-        <div class="hero__badge" id="heroBadge">
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
-            <path
-              d="M12 2l1.6 5.5L19 4.8l-3.2 4.8 5.7 1.4-5.7 1.4 3.2 4.8-5.4-2.7L12 22l-1.6-5.5L5 19.2l3.2-4.8-5.7-1.4 5.7-1.4-3.2-4.8 5.4 2.7z" />
-          </svg>
-          Website Development &amp; Brand Identity (HTML &amp; Tailwind CSS) &bull; New Year 88% OFF
-        </div>
+          <h1
+            id="heroHeadline"
+            style="font-family: 'Outfit', 'DM Sans', 'Plus Jakarta Sans', sans-serif;"
+            class="mb-6 text-4xl font-extrabold leading-[1.1] tracking-tight text-[#10231A] sm:text-5xl lg:text-[3.4rem]"
+          >
+            Make your lawn care business a brand in 2027
+          </h1>
 
-        <h1 class="hero__headline" id="heroHeadline">
-          <span class="hero__headline-lead">Your Lawn Care Business Needs</span>
-          <span class="hero__headline-sub">a Website That Actually</span>
-          <span class="hero__headline--accent">
-            <svg class="hero__loop-arrow" viewBox="0 0 110 55" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M 8 28 C 8 8, 42 6, 42 32 C 42 50, 18 46, 22 30 C 28 10, 80 40, 102 40" stroke="#111111"
-                stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
-              <path d="M 88 26 L 104 40 L 88 52" stroke="#111111" stroke-width="3.6" stroke-linecap="round"
-                stroke-linejoin="round" />
-            </svg>
-            <span class="accent-gradient">Brings In Calls.</span>
-          </span>
-        </h1>
+          <p id="heroSub" class="mb-8 max-w-xl text-base leading-relaxed text-[#10231A]/80 sm:text-lg">
+            We are a creative studio for lawn care brand identity and beautiful websites. Get a unique look that helps your business stand out and stay in your customers' minds. Start fresh or redesign your current website.
+          </p>
 
-        <p class="hero__sub" id="heroSub">
-          We build custom <strong>Website Development</strong> and <strong>Brand Identity</strong> systems using clean
-          <strong>HTML, Tailwind CSS</strong>, and fast conversion-focused layouts for lawn care and landscaping
-          companies—handling all tech and updates so you focus on your crews and customers.
-        </p>
-
-        <div class="hero__actions" id="heroActions">
-          <a href="#pricing" class="btn btn--primary hero__primary-btn">
-            Place Order (88% Off)
-          </a>
-          <a href="#contact" class="hero__read-more" data-action="Sign Up / Free Demo">
-            <span class="hero__read-more-text">Sign Up &amp; Free Demo &rarr;</span>
-            <span class="hero__read-more-line"></span>
-          </a>
-          <div class="hero__icon-btns">
-            <a href="#contact" class="icon-btn icon-btn--dark" id="heroBtnArrow" aria-label="Sign up and get a free demo">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6">
-                <path d="M7 17L17 7M17 7H7M17 7v10" />
-              </svg>
+          <div id="heroActions" class="flex flex-col gap-3.5 sm:flex-row sm:items-center">
+            <a
+              href="contact.html?action=Sign+Up+%2F+Get+Started"
+              data-open-auth="signup"
+              class="inline-flex items-center justify-center rounded-full bg-[#86EC95] px-7 py-3.5 text-base font-bold text-[#10231A] no-underline transition-colors duration-200 hover:bg-[#1FA855] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1FA855]"
+            >
+              Start your project
             </a>
-            <button class="icon-btn icon-btn--star" aria-label="Star feature">
-              <svg viewBox="0 0 24 24" fill="currentColor">
-                <path
-                  d="M12 2l1.6 5.5L19 4.8l-3.2 4.8 5.7 1.4-5.7 1.4 3.2 4.8-5.4-2.7L12 22l-1.6-5.5L5 19.2l3.2-4.8-5.7-1.4 5.7-1.4-3.2-4.8 5.4 2.7z" />
-              </svg>
-            </button>
+            <a
+              href="portfolio.html"
+              class="inline-flex items-center justify-center rounded-full border border-[#10231A]/25 bg-transparent px-7 py-3.5 text-base font-semibold text-[#10231A] no-underline transition-colors duration-200 hover:border-[#1FA855] hover:text-[#1FA855] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1FA855]"
+            >
+              View our work
+            </a>
           </div>
         </div>
 
-        <!-- Trust Bar (Under Buttons) -->
-        <div class="hero__trust-bar" id="heroTrustBar">
-          <div class="trust-item">
-            <svg class="trust-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
-              stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="20 6 9 17 4 12" />
-            </svg>
-            <span>All Packages Free Demo Available (Simple &amp; Hassle-Free)</span>
-          </div>
-          <div class="trust-item">
-            <svg class="trust-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
-              stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="20 6 9 17 4 12" />
-            </svg>
-            <span>Fast Delivery: 3 Days (Basic) &bull; 7 Days (Standard &amp; Premium)</span>
-          </div>
-          <div class="trust-item">
-            <svg class="trust-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
-              stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="20 6 9 17 4 12" />
-            </svg>
-            <span>100% Money-Back Guarantee</span>
+        <!-- Right: Website Mockup Images -->
+        <div class="lg:col-span-6" id="heroVisual">
+          <div class="hero__scroller-container lf-hero-scroller" id="heroScrollerContainer">
+            <!-- Column 1 -->
+            <div class="hero__column hero__column--1" id="heroCol1">
+              <div class="hero__column-track" id="heroTrack1">
+                <div class="scrolling-box" data-tilt>
+                  <div class="scrolling-box__inner">
+                    <img src="Protfolio/High-Converting Website Redesign for Executive Lawn Care/mockup.webp" alt="Executive Lawn Care Custom Website Mockup" fetchpriority="high" decoding="async" width="1536" height="1024" />
+                  </div>
+                </div>
+                <div class="scrolling-box" data-tilt>
+                  <div class="scrolling-box__inner">
+                    <img src="Protfolio/Luxury Landscaping Website Design for GreenArtisans/GreatGarden Landscaping Website Mockup.webp" alt="GreenArtisans Luxury Landscaping Website Mockup" loading="lazy" decoding="async" fetchpriority="low" width="1536" height="1024" />
+                  </div>
+                </div>
+                <div class="scrolling-box" data-tilt>
+                  <div class="scrolling-box__inner">
+                    <img src="Protfolio/Clean & Modern Landscaping Website for Garden Paradise/Garden Paradise Responsive Website Mockup.webp" alt="Garden Paradise Landscaping Website Mockup" loading="lazy" decoding="async" fetchpriority="low" width="1448" height="1086" />
+                  </div>
+                </div>
+                <div class="scrolling-box" data-tilt>
+                  <div class="scrolling-box__inner">
+                    <img src="Protfolio/Trust-Building Website Design for TJH Outdoor LLC/TJH Outdoor Responsive Website Mockup.webp" alt="TJH Outdoor LLC Landscaping Website Mockup" loading="lazy" decoding="async" fetchpriority="low" width="1536" height="1024" />
+                  </div>
+                </div>
+
+                <!-- Seamless Loop Clones -->
+                <div class="scrolling-box" aria-hidden="true">
+                  <div class="scrolling-box__inner">
+                    <img src="Protfolio/High-Converting Website Redesign for Executive Lawn Care/mockup.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="1536" height="1024" />
+                  </div>
+                </div>
+                <div class="scrolling-box" aria-hidden="true">
+                  <div class="scrolling-box__inner">
+                    <img src="Protfolio/Luxury Landscaping Website Design for GreenArtisans/GreatGarden Landscaping Website Mockup.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="1536" height="1024" />
+                  </div>
+                </div>
+                <div class="scrolling-box" aria-hidden="true">
+                  <div class="scrolling-box__inner">
+                    <img src="Protfolio/Clean & Modern Landscaping Website for Garden Paradise/Garden Paradise Responsive Website Mockup.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="1448" height="1086" />
+                  </div>
+                </div>
+                <div class="scrolling-box" aria-hidden="true">
+                  <div class="scrolling-box__inner">
+                    <img src="Protfolio/Trust-Building Website Design for TJH Outdoor LLC/TJH Outdoor Responsive Website Mockup.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="1536" height="1024" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Column 2 -->
+            <div class="hero__column hero__column--2" id="heroCol2">
+              <div class="hero__column-track" id="heroTrack2">
+                <div class="scrolling-box" data-tilt>
+                  <div class="scrolling-box__inner">
+                    <img src="Protfolio/E-Commerce & Service Website Design for Evergreen Landscaping/Evergreen Landscaping Desk Mockup.webp" alt="Evergreen Landscaping E-Commerce & Service Mockup" loading="lazy" decoding="async" fetchpriority="low" width="1536" height="1024" />
+                  </div>
+                </div>
+                <div class="scrolling-box" data-tilt>
+                  <div class="scrolling-box__inner">
+                    <img src="Protfolio/Modern & Responsive Website Design for Greenly Lawn Care/Greenly Lawn Care Website Mockup.webp" alt="Greenly Lawn Care Website Mockup" loading="lazy" decoding="async" fetchpriority="low" width="1536" height="1024" />
+                  </div>
+                </div>
+                <div class="scrolling-box" data-tilt>
+                  <div class="scrolling-box__inner">
+                    <img src="Protfolio/Lead-Gen Website Design for J&B Lawn Services/J&B Lawn Services Product Mockup.webp" alt="J&B Lawn Services Product Mockup" loading="lazy" decoding="async" fetchpriority="low" width="1448" height="1086" />
+                  </div>
+                </div>
+                <div class="scrolling-box" data-tilt>
+                  <div class="scrolling-box__inner">
+                    <img src="Protfolio/High-Converting Website Redesign for Executive Lawn Care/mockup.webp" alt="Executive Lawn Care Redesign Mockup" loading="lazy" decoding="async" fetchpriority="low" width="1536" height="1024" />
+                  </div>
+                </div>
+
+                <!-- Seamless Loop Clones -->
+                <div class="scrolling-box" aria-hidden="true">
+                  <div class="scrolling-box__inner">
+                    <img src="Protfolio/E-Commerce & Service Website Design for Evergreen Landscaping/Evergreen Landscaping Desk Mockup.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="1536" height="1024" />
+                  </div>
+                </div>
+                <div class="scrolling-box" aria-hidden="true">
+                  <div class="scrolling-box__inner">
+                    <img src="Protfolio/Modern & Responsive Website Design for Greenly Lawn Care/Greenly Lawn Care Website Mockup.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="1536" height="1024" />
+                  </div>
+                </div>
+                <div class="scrolling-box" aria-hidden="true">
+                  <div class="scrolling-box__inner">
+                    <img src="Protfolio/Lead-Gen Website Design for J&B Lawn Services/J&B Lawn Services Product Mockup.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="1448" height="1086" />
+                  </div>
+                </div>
+                <div class="scrolling-box" aria-hidden="true">
+                  <div class="scrolling-box__inner">
+                    <img src="Protfolio/High-Converting Website Redesign for Executive Lawn Care/mockup.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="1536" height="1024" />
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- HERO VISUAL: 2-COLUMN SCROLLING BOX TRANSITION MATCHING REFERENCE -->
-      <div class="hero__visual" id="heroVisual">
-        <!-- Circular rotating badge with cyan-to-green gradient ring and custom rounded text -->
-        <a href="#contact" class="hero__circle-cta" id="heroCta"
-          aria-label="Web Design, Local SEO, GBP Optimization, Lawn Care Agency">
-          <div class="circle-ring-gradient"></div>
-          <svg class="circle-text-svg" viewBox="0 0 200 200">
-            <defs>
-              <path id="circle-path" d="M 100,28 a 72,72 0 1,1 0,144 a 72,72 0 1,1 0,-144" />
-            </defs>
-            <text class="circle-text">
-              <textPath href="#circle-path" startOffset="0%" textLength="450" lengthAdjust="spacing">
-                WEB DESIGN &#8226; LOCAL SEO &#8226; LANDING PAGES &#8226; GBP OPTIMIZATION &#8226;
-              </textPath>
-            </text>
-          </svg>
-          <div class="circle-arrow">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6">
-              <path d="M7 17L17 7M17 7H7M17 7v10" />
-            </svg>
-          </div>
-        </a>
+      <!-- Below Both, Still Inside the Hero: 4 Steps in One Row Connected by Striped Mowed-Lawn Line -->
+      <div id="heroHowItWorks" class="mt-14 border-t border-[#10231A]/10 pt-10 lg:mt-16 lg:pt-12">
+        <h2
+          style="font-family: 'Outfit', 'DM Sans', 'Plus Jakarta Sans', sans-serif;"
+          class="mb-8 text-xl font-bold tracking-tight text-[#10231A] sm:text-2xl"
+        >
+          How it works
+        </h2>
 
-        <!-- Scrolling Columns Showcase Viewport -->
-        <div class="hero__scroller-container" id="heroScrollerContainer">
-          <!-- COLUMN 1: Translates vertically (Upward drift) — Real Lawn Care Web Design Mockups -->
-          <div class="hero__column hero__column--1" id="heroCol1">
-            <div class="hero__column-track" id="heroTrack1">
-              <!-- Set 1 -->
-              <div class="scrolling-box" data-tilt>
-                <div class="scrolling-box__inner">
-                  <img src="Protfolio/High-Converting Website Redesign for Executive Lawn Care/mockup.webp" alt="Executive Lawn Care Custom Website Mockup" fetchpriority="high" decoding="async" width="1536" height="1024" />
-                </div>
+        <div class="relative">
+          <!-- Desktop Horizontal Striped Green Mowed Line -->
+          <div
+            aria-hidden="true"
+            class="lf-mow-stripe-h pointer-events-none absolute top-[18px] left-5 right-5 hidden h-2 rounded-full md:block"
+          ></div>
+
+          <!-- Mobile Vertical Striped Green Mowed Line -->
+          <div
+            aria-hidden="true"
+            class="lf-mow-stripe-v pointer-events-none absolute top-4 bottom-4 left-[17px] w-1.5 rounded-full md:hidden"
+          ></div>
+
+          <ol class="relative m-0 grid list-none grid-cols-1 gap-7 p-0 md:grid-cols-4 md:gap-6">
+            <li class="relative pl-12 md:pl-0">
+              <div
+                aria-hidden="true"
+                class="absolute top-0 left-0 flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#1FA855] bg-[#F7F9F4] text-sm font-extrabold text-[#10231A] md:relative md:mb-5"
+              >
+                1
               </div>
+              <h3 class="mb-2 text-base font-bold leading-snug text-[#10231A]">
+                1. Sign up and book a meeting
+              </h3>
+              <p class="m-0 text-sm leading-relaxed text-[#10231A]/75">
+                Share a few details so we understand where your business is today.
+              </p>
+            </li>
 
-              <div class="scrolling-box" data-tilt>
-                <div class="scrolling-box__inner">
-                  <img src="Protfolio/Luxury Landscaping Website Design for GreenArtisans/GreatGarden Landscaping Website Mockup.webp" alt="GreenArtisans Luxury Landscaping Website Mockup" loading="lazy" decoding="async" fetchpriority="low" width="1536" height="1024" />
-                </div>
+            <li class="relative pl-12 md:pl-0">
+              <div
+                aria-hidden="true"
+                class="absolute top-0 left-0 flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#1FA855] bg-[#F7F9F4] text-sm font-extrabold text-[#10231A] md:relative md:mb-5"
+              >
+                2
               </div>
+              <h3 class="mb-2 text-base font-bold leading-snug text-[#10231A]">
+                2. Tell us what you need
+              </h3>
+              <p class="m-0 text-sm leading-relaxed text-[#10231A]/75">
+                Explain your problems or choose the services you want.
+              </p>
+            </li>
 
-              <div class="scrolling-box" data-tilt>
-                <div class="scrolling-box__inner">
-                  <img src="Protfolio/Clean & Modern Landscaping Website for Garden Paradise/Garden Paradise Responsive Website Mockup.webp" alt="Garden Paradise Landscaping Website Mockup" loading="lazy" decoding="async" width="1448" height="1086" decoding="async" fetchpriority="low" width="1448" height="1086" />
-                </div>
+            <li class="relative pl-12 md:pl-0">
+              <div
+                aria-hidden="true"
+                class="absolute top-0 left-0 flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#1FA855] bg-[#F7F9F4] text-sm font-extrabold text-[#10231A] md:relative md:mb-5"
+              >
+                3
               </div>
+              <h3 class="mb-2 text-base font-bold leading-snug text-[#10231A]">
+                3. Pay 20% to start
+              </h3>
+              <p class="m-0 text-sm leading-relaxed text-[#10231A]/75">
+                We give you a price. Pay 20% of it and we begin your project.
+              </p>
+            </li>
 
-              <div class="scrolling-box" data-tilt>
-                <div class="scrolling-box__inner">
-                  <img src="Protfolio/Trust-Building Website Design for TJH Outdoor LLC/TJH Outdoor Responsive Website Mockup.webp" alt="TJH Outdoor LLC Landscaping Website Mockup" loading="lazy" decoding="async" fetchpriority="low" width="1536" height="1024" />
-                </div>
+            <li class="relative pl-12 md:pl-0">
+              <div
+                aria-hidden="true"
+                class="absolute top-0 left-0 flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#1FA855] bg-[#F7F9F4] text-sm font-extrabold text-[#10231A] md:relative md:mb-5"
+              >
+                4
               </div>
-
-              <!-- Duplicate Set for Seamless Continuous Infinite GSAP Loop -->
-              <div class="scrolling-box" aria-hidden="true">
-                <div class="scrolling-box__inner">
-                  <img src="Protfolio/High-Converting Website Redesign for Executive Lawn Care/mockup.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="1536" height="1024" />
-                </div>
-              </div>
-
-              <div class="scrolling-box" aria-hidden="true">
-                <div class="scrolling-box__inner">
-                  <img src="Protfolio/Luxury Landscaping Website Design for GreenArtisans/GreatGarden Landscaping Website Mockup.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="1536" height="1024" />
-                </div>
-              </div>
-
-              <div class="scrolling-box" aria-hidden="true">
-                <div class="scrolling-box__inner">
-                  <img src="Protfolio/Clean & Modern Landscaping Website for Garden Paradise/Garden Paradise Responsive Website Mockup.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="1448" height="1086" />
-                </div>
-              </div>
-
-              <div class="scrolling-box" aria-hidden="true">
-                <div class="scrolling-box__inner">
-                  <img src="Protfolio/Trust-Building Website Design for TJH Outdoor LLC/TJH Outdoor Responsive Website Mockup.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="1536" height="1024" />
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- COLUMN 2: Translates vertically (Downward drift, Staggered offset) — Real Client Mockups -->
-          <div class="hero__column hero__column--2" id="heroCol2">
-            <div class="hero__column-track" id="heroTrack2">
-              <!-- Set 1 -->
-              <div class="scrolling-box" data-tilt>
-                <div class="scrolling-box__inner">
-                  <img src="Protfolio/E-Commerce & Service Website Design for Evergreen Landscaping/Evergreen Landscaping Desk Mockup.webp" alt="Evergreen Landscaping E-Commerce & Service Mockup" loading="lazy" decoding="async" fetchpriority="low" width="1536" height="1024" />
-                </div>
-              </div>
-
-              <div class="scrolling-box" data-tilt>
-                <div class="scrolling-box__inner">
-                  <img src="Protfolio/Modern & Responsive Website Design for Greenly Lawn Care/Greenly Lawn Care Website Mockup.webp" alt="Greenly Lawn Care Website Mockup" loading="lazy" decoding="async" width="1536" height="1024" decoding="async" fetchpriority="low" width="1536" height="1024" />
-                </div>
-              </div>
-
-              <div class="scrolling-box" data-tilt>
-                <div class="scrolling-box__inner">
-                  <img src="Protfolio/Lead-Gen Website Design for J&B Lawn Services/J&B Lawn Services Product Mockup.webp" alt="J&B Lawn Services Product Mockup" loading="lazy" decoding="async" fetchpriority="low" width="1448" height="1086" />
-                </div>
-              </div>
-
-              <div class="scrolling-box" data-tilt>
-                <div class="scrolling-box__inner">
-                  <img src="Protfolio/High-Converting Website Redesign for Executive Lawn Care/mockup.webp" alt="Executive Lawn Care Redesign Mockup" loading="lazy" decoding="async" fetchpriority="low" width="1536" height="1024" />
-                </div>
-              </div>
-
-              <!-- Duplicate Set for Seamless Continuous Infinite GSAP Loop -->
-              <div class="scrolling-box" aria-hidden="true">
-                <div class="scrolling-box__inner">
-                  <img src="Protfolio/E-Commerce & Service Website Design for Evergreen Landscaping/Evergreen Landscaping Desk Mockup.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="1536" height="1024" />
-                </div>
-              </div>
-
-              <div class="scrolling-box" aria-hidden="true">
-                <div class="scrolling-box__inner">
-                  <img src="Protfolio/Modern & Responsive Website Design for Greenly Lawn Care/Greenly Lawn Care Website Mockup.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="1536" height="1024" />
-                </div>
-              </div>
-
-              <div class="scrolling-box" aria-hidden="true">
-                <div class="scrolling-box__inner">
-                  <img src="Protfolio/Lead-Gen Website Design for J&B Lawn Services/J&B Lawn Services Product Mockup.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="1448" height="1086" />
-                </div>
-              </div>
-
-              <div class="scrolling-box" aria-hidden="true">
-                <div class="scrolling-box__inner">
-                  <img src="Protfolio/High-Converting Website Redesign for Executive Lawn Care/mockup.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" width="1536" height="1024" />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Bottom Right: "Scroll to explore" with exact 3 overlapping circles + arrow -->
-        <div class="hero__scroll-explore" id="heroScrollExplore">
-          <span class="scroll-explore-text">Scroll to explore</span>
-          <div class="scroll-explore-circles">
-            <svg viewBox="0 0 40 86" width="38" height="82" class="scroll-circles-svg">
-              <!-- Top Circle (filled lime-green #88EE94) -->
-              <circle cx="20" cy="18" r="16" fill="#88EE94" stroke="#1B1B1B" stroke-width="1.8" />
-              <!-- Middle Circle (outline) -->
-              <circle cx="20" cy="38" r="16" fill="none" stroke="#1B1B1B" stroke-width="1.8" />
-              <!-- Bottom Circle (outline) -->
-              <circle cx="20" cy="58" r="16" fill="none" stroke="#1B1B1B" stroke-width="1.8" />
-              <!-- Arrow passing vertically through the circles -->
-              <line x1="20" y1="46" x2="20" y2="78" stroke="#1B1B1B" stroke-width="2" stroke-linecap="round" />
-              <polyline points="14,72 20,78 26,72" fill="none" stroke="#1B1B1B" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round" />
-            </svg>
-          </div>
+              <h3 class="mb-2 text-base font-bold leading-snug text-[#10231A]">
+                4. We build your project
+              </h3>
+              <p class="m-0 text-sm leading-relaxed text-[#10231A]/75">
+                We follow your requirements and deliver the finished work.
+              </p>
+            </li>
+          </ol>
         </div>
       </div>
     </div>
-
-    <div class="hero__deco hero__deco--1"></div>
-    <div class="hero__deco hero__deco--2"></div>
   </section>
 
   <!-- MARQUEE TICKER -->
