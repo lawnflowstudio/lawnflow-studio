@@ -31,15 +31,15 @@ function dismissPreloader() {
       duration: 0.35,
       ease: 'power2.out'
     })
-    .to(preloader, {
-      yPercent: -100,
-      duration: 0.45,
-      ease: 'power3.inOut',
-      onComplete: () => {
-        preloader.style.display = 'none';
-        triggerHeroAnimations();
-      }
-    }, '-=0.1');
+      .to(preloader, {
+        yPercent: -100,
+        duration: 0.45,
+        ease: 'power3.inOut',
+        onComplete: () => {
+          preloader.style.display = 'none';
+          triggerHeroAnimations();
+        }
+      }, '-=0.1');
   } else {
     preloader.style.display = 'none';
     triggerHeroAnimations();
@@ -55,12 +55,12 @@ if (document.readyState === 'complete' || document.readyState === 'interactive')
 window.addEventListener('load', dismissPreloader);
 
 /* ═══ CUSTOM CURSOR ═══ */
-const cursorDot  = document.getElementById('cursorDot');
+const cursorDot = document.getElementById('cursorDot');
 const cursorRing = document.getElementById('cursorRing');
 
 if (window.matchMedia('(pointer: fine)').matches) {
   let mouseX = 0, mouseY = 0;
-  let ringX  = 0, ringY  = 0;
+  let ringX = 0, ringY = 0;
 
   document.addEventListener('mousemove', (e) => {
     mouseX = e.clientX;
@@ -86,12 +86,12 @@ if (window.matchMedia('(pointer: fine)').matches) {
 function initHeroAnimations() {
   const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
-  tl.from('#heroBadge',         { opacity: 0, y: 20, duration: 0.6 })
-    .from('#heroHeadline',      { opacity: 0, y: 35, duration: 0.7 }, '-=0.4')
-    .from('#heroSub',           { opacity: 0, y: 20, duration: 0.6 }, '-=0.4')
-    .from('#heroActions',       { opacity: 0, y: 20, duration: 0.5 }, '-=0.35')
-    .from('#heroVisual',        { opacity: 0, x: 40, duration: 0.8, ease: 'power4.out' }, '-=0.5')
-    .from('#heroCta',           { scale: 0, opacity: 0, duration: 0.6, ease: 'back.out(1.8)' }, '-=0.4')
+  tl.from('#heroBadge', { opacity: 0, y: 20, duration: 0.6 })
+    .from('#heroHeadline', { opacity: 0, y: 35, duration: 0.7 }, '-=0.4')
+    .from('#heroSub', { opacity: 0, y: 20, duration: 0.6 }, '-=0.4')
+    .from('#heroActions', { opacity: 0, y: 20, duration: 0.5 }, '-=0.35')
+    .from('#heroVisual', { opacity: 0, x: 40, duration: 0.8, ease: 'power4.out' }, '-=0.5')
+    .from('#heroCta', { scale: 0, opacity: 0, duration: 0.6, ease: 'back.out(1.8)' }, '-=0.4')
     .from('#heroScrollExplore', { opacity: 0, y: 25, duration: 0.6 }, '-=0.3');
 
   // Spinning circular CTA with rounded text animation
@@ -258,7 +258,7 @@ const navbar = document.getElementById('navbar');
 // Navbar adds scrolled background when scrolling down
 ScrollTrigger.create({
   start: 'top -60px',
-  onEnter:     () => { navbar.classList.add('scrolled'); },
+  onEnter: () => { navbar.classList.add('scrolled'); },
   onLeaveBack: () => { navbar.classList.remove('scrolled'); },
 });
 
@@ -280,7 +280,7 @@ if (hamburger && !document.getElementById('lfMobileDrawer')) {
       <a href="reviews.html" class="mobile-link">Reviews</a>
       <a href="contact.html" class="mobile-link">Contact</a>
     </div>
-    <a href="contact.html" class="btn btn--primary mobile-nav__cta" id="mobileNavCta">Place Order (88% Off) &rarr;</a>
+    <a href="contact.html" class="btn btn--primary mobile-nav__cta" id="mobileNavCta">Start Your Project &rarr;</a>
   `;
   document.body.appendChild(mobileNav);
 
@@ -440,7 +440,7 @@ function animateCounter(el) {
     val: target,
     duration: 2,
     ease: 'power2.out',
-    onUpdate: function() {
+    onUpdate: function () {
       el.textContent = Math.round(this.targets()[0].val);
     }
   });
@@ -1262,7 +1262,7 @@ gsap.from('.contact-form', {
 
 // Form submission
 const contactForm = document.getElementById('contactForm');
-const submitBtn   = document.getElementById('submitBtn');
+const submitBtn = document.getElementById('submitBtn');
 
 if (contactForm && submitBtn) {
   contactForm.addEventListener('submit', (e) => {
@@ -1341,12 +1341,12 @@ sections.forEach(s => observer.observe(s));
 /* ═══ HOVER TILT on service cards ═══ */
 document.querySelectorAll('.service-card').forEach(card => {
   card.addEventListener('mousemove', (e) => {
-    const rect  = card.getBoundingClientRect();
-    const xPct  = (e.clientX - rect.left) / rect.width  - 0.5;
-    const yPct  = (e.clientY - rect.top)  / rect.height - 0.5;
+    const rect = card.getBoundingClientRect();
+    const xPct = (e.clientX - rect.left) / rect.width - 0.5;
+    const yPct = (e.clientY - rect.top) / rect.height - 0.5;
     gsap.to(card, {
       rotateX: -yPct * 8,
-      rotateY:  xPct * 8,
+      rotateY: xPct * 8,
       duration: 0.4,
       ease: 'power2.out',
       transformPerspective: 600
@@ -1368,8 +1368,8 @@ progressBar.style.cssText = `
 document.body.appendChild(progressBar);
 
 window.addEventListener('scroll', () => {
-  const scrollTop  = document.documentElement.scrollTop;
-  const scrollMax  = document.documentElement.scrollHeight - window.innerHeight;
+  const scrollTop = document.documentElement.scrollTop;
+  const scrollMax = document.documentElement.scrollHeight - window.innerHeight;
   const pct = (scrollTop / scrollMax) * 100;
   progressBar.style.width = pct + '%';
 });
@@ -1444,27 +1444,7 @@ if (faqItems.length > 0) {
   }
 }
 
-/* ═══ PRICING SECTION INTERACTIONS & GSAP ANIMATIONS ═══ */
-document.querySelectorAll('.pricing-card__btn').forEach(btn => {
-  btn.addEventListener('click', (e) => {
-    e.preventDefault();
-    const plan = btn.getAttribute('data-plan') || 'Selected Package';
-    const amount = btn.closest('.pricing-card')?.querySelector('.pricing-card__amount')?.textContent || '';
-    const emailInput = document.getElementById('ctaEmailInput');
-    const contactSection = document.getElementById('contact');
-    if (contactSection) {
-      contactSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-    if (emailInput) {
-      setTimeout(() => {
-        emailInput.focus();
-        if (amount) {
-          emailInput.setAttribute('placeholder', `Enter email for ${plan} ($${amount})`);
-        }
-      }, 500);
-    }
-  });
-});
+/* ═══ PRICING SECTION INTERACTIONS REMOVED ═══ */
 
 
 /* ═══ ABOUT SECTION & VIDEO LIGHTBOX MODAL ═══ */
@@ -1632,7 +1612,7 @@ if (scrollTopBtn) {
       if (planName) {
         try {
           sessionStorage.setItem('lawnflow_selected_plan', planName);
-        } catch (err) {}
+        } catch (err) { }
       }
       if (nameInput && typeof nameInput.focus === 'function') {
         setTimeout(() => nameInput.focus(), 400);
@@ -1699,14 +1679,14 @@ if (scrollTopBtn) {
 
     if (hasError) return;
 
-    let chosenPlan = packageSelect ? packageSelect.value : 'Standard Growth Website ($30 — 7 Days)';
-    const requestType = requestTypeSelect ? requestTypeSelect.value : 'Place Order';
+  let chosenPlan = packageSelect ? packageSelect.value : 'Website Design & Development';
+    const requestType = requestTypeSelect ? requestTypeSelect.value : 'Start Your Project';
     try {
       if (!packageSelect) {
         const stored = sessionStorage.getItem('lawnflow_selected_plan');
         if (stored) chosenPlan = stored;
       }
-    } catch (e) {}
+    } catch (e) { }
 
     // Submit button loading state
     if (submitBtn) {
@@ -1736,9 +1716,9 @@ if (scrollTopBtn) {
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(customerData)
       })
-      .then(() => console.log('✅ Demo Lead synced to Google Sheets & Gmail alert'))
-      .catch((err) => console.error('Demo Lead Google Sheets error:', err));
-    } catch (err) {}
+        .then(() => console.log('✅ Demo Lead synced to Google Sheets & Gmail alert'))
+        .catch((err) => console.error('Demo Lead Google Sheets error:', err));
+    } catch (err) { }
 
     // Action 2: Save locally in browser database
     try {
@@ -1746,7 +1726,7 @@ if (scrollTopBtn) {
       existing.unshift(customerData);
       localStorage.setItem('lawnflow_demo_leads', JSON.stringify(existing));
       localStorage.setItem('lawnflow_form_leads', JSON.stringify(existing));
-    } catch (err) {}
+    } catch (err) { }
 
     // Action 3: Send to lawnflowstudio@gmail.com via FormSubmit in background (with timeout safety)
     const formSubmitPayload = {
@@ -1773,13 +1753,13 @@ if (scrollTopBtn) {
         },
         body: JSON.stringify(formSubmitPayload)
       })
-      .then(() => {
-        if (timeoutId) clearTimeout(timeoutId);
-        console.log('✅ FormSubmit dispatched');
-      })
-      .catch(() => {
-        if (timeoutId) clearTimeout(timeoutId);
-      });
+        .then(() => {
+          if (timeoutId) clearTimeout(timeoutId);
+          console.log('✅ FormSubmit dispatched');
+        })
+        .catch(() => {
+          if (timeoutId) clearTimeout(timeoutId);
+        });
     } catch (err) {
       console.warn('FormSubmit notice:', err);
     }
@@ -1956,7 +1936,7 @@ function initLawnflowBot() {
     },
     {
       keywords: ['price', 'pricing', 'cost', 'how much', 'rates', 'packages', 'package'],
-      answer: "🎆 New Year Offer (Dec 27–31) — 88% OFF All Packages:\n\n• Basic / Starter ($18, reg. $150 — 3 Days Delivery): High-converting 1-page landing site.\n• Standard Growth ($30, reg. $250 — 7 Days Delivery): Complete 5-page site, local SEO, click-to-call, quote funnel.\n• Premium Pro ($60, reg. $500 — 7 Days Delivery): Full custom site, booking/payment setup, live chat, local SEO.\n\nFree Custom Demo available on all packages!"
+      answer: "We create custom quotes based on your goals! Tell us what you need (Brand Identity, a fresh website, or a redesign) and we will give you a clear, fair price."
     },
     {
       keywords: ['seo', 'gbp', 'google business', 'maps', 'rank', 'near me', 'local search', 'google'],
@@ -2048,23 +2028,23 @@ function initLawnflowBot() {
 
       const packages = [
         {
-          id: 'starter',
-          name: 'Basic / Starter (3 Days)',
-          price: '$18 (88% Off)',
-          desc: 'High-converting 1-page site, fast quote form, mobile optimized. Reg. $150.'
+          id: 'brand',
+          name: 'Brand Identity',
+          price: 'Custom Quote',
+          desc: 'Unique logo, colors, and style that help your lawn care business stand out.'
         },
         {
-          id: 'standard',
-          name: 'Standard Growth (7 Days)',
-          price: '$30 (88% Off)',
-          desc: 'Complete 5-page website, local SEO, click-to-call, quote funnel. Reg. $250.',
+          id: 'website',
+          name: 'Website Design & Development',
+          price: 'Custom Quote',
+          desc: 'Customizable, responsive, SEO-friendly website built ready to use.',
           popular: true
         },
         {
-          id: 'premium',
-          name: 'Premium Complete Pro (7 Days)',
-          price: '$60 (88% Off)',
-          desc: 'Full custom site, booking/payment setup, live chat, local SEO. Reg. $500.'
+          id: 'both',
+          name: 'Brand Identity + Website',
+          price: 'Custom Quote',
+          desc: 'Complete brand and website build—tell us what you need for a custom price.'
         }
       ];
 
@@ -2224,8 +2204,8 @@ function initLawnflowBot() {
   function getChipsForCurrentStep() {
     if (leadState.step === 0) {
       return [
-        { label: '🚀 Free Homepage Demo', text: 'How does the free custom homepage demo work?' },
-        { label: '📦 See Website Packages', text: 'What are your website packages and pricing?' },
+        { label: '🚀 Start Your Project', text: 'How does starting a project work?' },
+        { label: '📦 Explore Services', text: 'What services do you offer?' },
         { label: '⚡ 3-7 Days Delivery', text: 'How fast is turnaround for a full website?' },
         { label: '📈 Local Lawn Care SEO', text: 'How do you optimize for local lawn care SEO?' },
         { label: '💬 WhatsApp Support', text: 'Can I chat with you on WhatsApp?' }
@@ -2244,10 +2224,9 @@ function initLawnflowBot() {
       ];
     } else if (leadState.step === 3) {
       return [
-        { label: 'Basic ($18 • 3 Days)', text: 'Basic / Starter Landing Page ($18 — 3 Days)' },
-        { label: 'Standard ($30 • 7 Days)', text: 'Standard Growth Website ($30 — 7 Days)' },
-        { label: 'Premium ($60 • 7 Days)', text: 'Premium Complete Pro ($60 — 7 Days)' },
-        { label: '🚀 Free Demo First', text: 'I want a Free Homepage Demo first' }
+        { label: 'Brand Identity', text: 'Brand Identity' },
+        { label: 'Website Design & Development', text: 'Website Design & Development' },
+        { label: 'Brand Identity + Website', text: 'Brand Identity + Website' }
       ];
     }
     return [
@@ -2281,7 +2260,7 @@ function initLawnflowBot() {
           _subject: `🚀 New Website Demo Request: ${data.businessName || 'Lawn Care Pro'}`,
           business_name: data.businessName || 'N/A',
           email: data.email || 'N/A',
-          package: data.package || 'Standard ($30)',
+          package: data.package || 'Website Design & Development',
           project_brief: data.details || 'N/A',
           source: 'Lawnflow AI Bot Assistant'
         })
@@ -2300,7 +2279,7 @@ function initLawnflowBot() {
         businessName: data.businessName || data.business_name || 'N/A',
         details: data.details || 'N/A',
         short_details: data.details || 'N/A',
-        package: data.package || 'Standard Growth Website ($30 — 7 Days)',
+        package: data.package || 'Website Design & Development',
         source: 'Website AI Bot Assistant',
         contact_source: 'Website AI Bot Assistant'
       };
@@ -2314,8 +2293,8 @@ function initLawnflowBot() {
           },
           body: JSON.stringify(customerData)
         })
-        .then(() => console.log('✅ [Lawnflow Bot] Lead synced securely.'))
-        .catch(err => console.error('Bot Google Sheets sync error:', err));
+          .then(() => console.log('✅ [Lawnflow Bot] Lead synced securely.'))
+          .catch(err => console.error('Bot Google Sheets sync error:', err));
       }
     } catch (e) {
       console.warn('Google Sheets background push note:', e);
@@ -2407,30 +2386,26 @@ function initLawnflowBot() {
       leadState.step = 3;
 
       botReply({
-        text: `Got it! Which website package fits your business best?\n\n` +
-              `🎆 New Year Offer (Dec 27–31) — 88% OFF:\n\n` +
-              `• Basic / Starter ($18, reg. $150 • 3 Days): High-converting 1-page site.\n\n` +
-              `• Standard Growth ($30, reg. $250 • 7 Days — Most Popular): Complete 5-page site, local SEO, quote funnel.\n\n` +
-              `• Premium Complete Pro ($60, reg. $500 • 7 Days): Full custom site, booking/payment setup, live chat.\n\n` +
-              `(Or select 'Free Demo First' and we'll build your homepage preview before you decide!)`,
+        text: `Got it! Which service fits your lawn care business best?\n\n` +
+              `• Brand Identity: Unique logo, colors, and style.\n\n` +
+              `• Website Design & Development: Custom, responsive, SEO-friendly website.\n\n` +
+              `• Brand Identity + Website: Complete brand and web system.`,
         packageCards: true
       });
       renderQuickChips(getChipsForCurrentStep());
       return;
     }
 
-    // Step 3: Package Selection
+    // Step 3: Service Selection
     if (leadState.step === 3) {
-      let chosen = 'Standard Growth Website ($30 — 7 Days)';
+      let chosen = 'Website Design & Development';
       const lower = userMessageClean.toLowerCase();
-      if (lower.includes('starter') || lower.includes('basic') || lower.includes('18') || lower.includes('150')) {
-        chosen = 'Basic / Starter Landing Page ($18 — 3 Days)';
-      } else if (lower.includes('premium') || lower.includes('60') || lower.includes('500')) {
-        chosen = 'Premium Complete Pro ($60 — 7 Days)';
-      } else if (lower.includes('demo') || lower.includes('free')) {
-        chosen = 'Free Custom Homepage Demo ($0 upfront)';
-      } else if (lower.includes('standard') || lower.includes('30') || lower.includes('250')) {
-        chosen = 'Standard Growth Website ($30 — 7 Days)';
+      if (lower.includes('brand') && lower.includes('web')) {
+        chosen = 'Brand Identity + Website';
+      } else if (lower.includes('brand')) {
+        chosen = 'Brand Identity';
+      } else if (lower.includes('web')) {
+        chosen = 'Website Design & Development';
       } else {
         chosen = userMessageClean;
       }
@@ -2518,11 +2493,10 @@ function initLawnflowBot() {
       showChatView();
       if (messagesEl.children.length === 0) {
         botReply({
-          text: `🎆 New Year Offer (Dec 27–31) — 88% OFF All Packages:\n\n` +
-                `• Basic / Starter ($18, reg. $150 • 3 Days Delivery): High-converting 1-page site, fast quote form.\n` +
-                `• Standard Growth ($30, reg. $250 • 7 Days Delivery — Most Popular): Complete 5-page site, local SEO, quote funnel.\n` +
-                `• Premium Complete Pro ($60, reg. $500 • 7 Days Delivery): Full custom site, booking/payment setup, live chat.\n\n` +
-                `Free Custom Demo available on all packages — simple and hassle-free!`,
+          text: `Here is what we build at LawnFlow Studio:\n\n` +
+                `• Brand Identity: Unique logo, colors, and style that stand out.\n` +
+                `• Website Design & Development: Customizable, responsive, and SEO-friendly websites ready to use.\n\n` +
+                `Tell us what you need and we will give you a custom price!`,
           packageCards: true
         }, 200);
         renderQuickChips(getChipsForCurrentStep());
@@ -2577,8 +2551,8 @@ function initLawnflowBot() {
         socialHandoff: true
       }, 200);
       renderQuickChips([
-        { label: '📦 See Website Packages', text: 'What are your website packages and pricing?' },
-        { label: '🚀 Free Homepage Demo', text: 'How does the free custom homepage demo work?' }
+        { label: '📦 Explore Services', text: 'What services do you offer?' },
+        { label: '🚀 Start Your Project', text: 'How does starting a project work?' }
       ]);
     });
   }
@@ -2619,7 +2593,7 @@ function initLawnflowBot() {
     }
 
     if (typeof gsap !== 'undefined') {
-      gsap.fromTo(windowEl, 
+      gsap.fromTo(windowEl,
         { opacity: 0, y: 30, scale: 0.94 },
         { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: 'back.out(1.5)' }
       );

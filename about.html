@@ -3,59 +3,256 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>About Lawnflow Studio | Website Development &amp; Brand Identity</title>
-  <meta name="description" content="Lawnflow Studio builds clean HTML &amp; Tailwind CSS websites and custom brand identities exclusively for lawn care and landscaping businesses." />
+  <title>About Us | LawnFlow Studio</title>
+  <meta name="description" content="LawnFlow is a creative studio dedicated to lawn care and landscaping businesses. We design your brand identity and build your website." />
+  <meta property="og:title" content="About Us | LawnFlow Studio" />
+  <meta property="og:description" content="Brands and websites for lawn care and landscaping businesses." />
+  <meta property="og:type" content="website" />
   <link rel="icon" type="image/png" href="assets/favicon.webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="tailwind-about.css" />
 </head>
-<body>
+<body class="lf-about-body bg-[#F7F9F4] text-[#10231A] antialiased">
   <header class="navbar lf-one-line-header" id="navbar"></header>
 
-  <main class="lf-page-main">
-    <div class="lf-page-container">
-      <div class="lf-page-hero">
-        <span class="lf-page-eyebrow">ABOUT LAWNFLOW STUDIO</span>
-        <h1 class="lf-page-title">Website Development &amp; Brand Identity for Lawn Care Pros</h1>
-        <p class="lf-page-sub">
-          We craft fast, conversion-driven websites with clean <strong>HTML, Tailwind CSS</strong>, and modern architecture alongside memorable <strong>Brand Identity</strong> systems built strictly for outdoor service contractors.
-        </p>
-      </div>
+  <main class="about-page pt-28 md:pt-36">
+    <!-- 1. Introduction -->
+    <section class="bg-[#F7F9F4] pb-16 md:pb-24">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <span class="inline-flex items-center gap-2 rounded-full border border-[#1FA855]/30 bg-[#1FA855]/10 px-4 py-1.5 font-['Outfit'] text-xs font-bold uppercase tracking-[0.16em] text-[#1FA855]">
+          About us
+        </span>
 
-      <div class="lf-cards-grid">
-        <article class="lf-info-card">
-          <h3>Website Development (HTML &amp; Tailwind CSS)</h3>
-          <p>Lightweight, responsive code engineered for mobile speed, local Google search visibility, and instant quote conversion—never bloated drag-and-drop templates.</p>
-        </article>
-        <article class="lf-info-card">
-          <h3>Brand Identity Systems</h3>
-          <p>Custom logos, color palettes, typography, truck-ready brand kits, and consistent visual guidelines so your business stands out from day one.</p>
-        </article>
-        <article class="lf-info-card">
-          <h3>Free Demo First &amp; Fast Delivery</h3>
-          <p>Request a free custom homepage demo before paying, or place an order with 3-day (Basic) and 7-day (Standard &amp; Premium) delivery—simple and hassle-free.</p>
-        </article>
-      </div>
+        <div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end">
+          <div class="lg:col-span-7">
+            <h1 class="font-['Outfit'] text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold tracking-tight leading-[1.06] text-[#10231A]">
+              Brands and websites for lawn care and landscaping businesses
+            </h1>
+          </div>
+          <div class="lg:col-span-5">
+            <p class="font-['Plus_Jakarta_Sans'] text-lg sm:text-xl leading-relaxed text-[#10231A]/80">
+              LawnFlow is a creative studio dedicated to lawn care and landscaping businesses. We design your brand identity and build your website, so your business looks professional and is easy to remember.
+            </p>
+          </div>
+        </div>
 
-      <div class="lf-page-cta-box">
+        <div class="mt-12 md:mt-16 rounded-2xl sm:rounded-3xl overflow-hidden border border-[#10231A]/10 bg-white shadow-sm">
+          <img
+            src="Protfolio/High-Converting Website Redesign for Executive Lawn Care/mockup.webp"
+            alt="Website designs created by LawnFlow Studio for lawn care and landscaping businesses"
+            class="w-full h-auto block object-cover"
+            loading="eager"
+            decoding="async"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. What we do -->
+    <section class="bg-[#F7F9F4] py-16 md:py-24 border-t border-[#10231A]/10">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <span class="inline-block font-['Outfit'] text-xs font-bold uppercase tracking-[0.18em] text-[#1FA855]">
+          What we do
+        </span>
+
+        <div class="mt-10 space-y-16 md:space-y-24">
+          <!-- Row 1: Text left, Image right -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
+            <div class="lg:col-span-5">
+              <div class="w-10 h-1.5 rounded-full bg-[#1FA855] mb-5"></div>
+              <h2 class="font-['Outfit'] text-3xl sm:text-4xl font-bold tracking-tight text-[#10231A]">
+                Brand identity
+              </h2>
+              <p class="mt-4 font-['Plus_Jakarta_Sans'] text-base sm:text-lg leading-relaxed text-[#10231A]/80">
+                We create a unique logo, colors and style that help your business stand out from other lawn care companies.
+              </p>
+            </div>
+            <div class="lg:col-span-7">
+              <div class="rounded-2xl sm:rounded-3xl overflow-hidden border border-[#10231A]/10 bg-white p-4 sm:p-6 shadow-sm">
+                <img
+                  src="assets/Logo-JPG-File.webp"
+                  alt="Custom lawn care logo and brand identity design by LawnFlow Studio"
+                  class="w-full h-auto block rounded-xl object-contain"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 2: Image left, Text right -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
+            <div class="lg:col-span-5 lg:order-2">
+              <div class="w-10 h-1.5 rounded-full bg-[#1FA855] mb-5"></div>
+              <h2 class="font-['Outfit'] text-3xl sm:text-4xl font-bold tracking-tight text-[#10231A]">
+                Website design and development
+              </h2>
+              <p class="mt-4 font-['Plus_Jakarta_Sans'] text-base sm:text-lg leading-relaxed text-[#10231A]/80">
+                We don't just design your website. We also build it, made to fit your business and ready to use.
+              </p>
+            </div>
+            <div class="lg:col-span-7 lg:order-1">
+              <div class="rounded-2xl sm:rounded-3xl overflow-hidden border border-[#10231A]/10 bg-white shadow-sm">
+                <img
+                  src="Protfolio/Modern &amp; Responsive Website Design for Greenly Lawn Care/Greenly Lawn Care Website Mockup.webp"
+                  alt="Responsive lawn care website design and development by LawnFlow Studio"
+                  class="w-full h-auto block object-cover"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Why our websites work for you -->
+    <section class="bg-[#F7F9F4] py-16 md:py-24">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <h2 class="font-['Outfit'] text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#10231A] mb-10 md:mb-14">
+          Why our websites work for you
+        </h2>
+
         <div>
-          <h2 style="margin:0 0 6px; font-size:1.45rem;">Ready to Build Your Website &amp; Brand?</h2>
-          <p style="margin:0; color:#d1d5db;">New Year Offer (Dec 27–31): 88% OFF • Free Custom Demo Available.</p>
-        </div>
-        <div class="lf-page-cta-actions">
-          <a href="services.html" class="lf-btn-login">Explore Services &rarr;</a>
-          <a href="contact.html?action=Free+Custom+Demo" class="lf-btn-signup" style="background:#88EE94; color:#111111; border-color:#88EE94;">Book Free Demo &rarr;</a>
+          <div class="about-mow-stripe" aria-hidden="true"></div>
+
+          <div class="py-8 sm:py-10 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 items-baseline">
+            <h3 class="md:col-span-4 font-['Outfit'] text-2xl sm:text-3xl font-bold tracking-tight text-[#10231A]">
+              Customizable
+            </h3>
+            <p class="md:col-span-8 font-['Plus_Jakarta_Sans'] text-base sm:text-lg leading-relaxed text-[#10231A]/80">
+              Colors, pages and layout are made around your services and your style.
+            </p>
+          </div>
+
+          <div class="about-mow-stripe" aria-hidden="true"></div>
+
+          <div class="py-8 sm:py-10 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 items-baseline">
+            <h3 class="md:col-span-4 font-['Outfit'] text-2xl sm:text-3xl font-bold tracking-tight text-[#10231A]">
+              Responsive
+            </h3>
+            <p class="md:col-span-8 font-['Plus_Jakarta_Sans'] text-base sm:text-lg leading-relaxed text-[#10231A]/80">
+              Your website looks good and works well on phones, tablets and computers.
+            </p>
+          </div>
+
+          <div class="about-mow-stripe" aria-hidden="true"></div>
+
+          <div class="py-8 sm:py-10 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 items-baseline">
+            <h3 class="md:col-span-4 font-['Outfit'] text-2xl sm:text-3xl font-bold tracking-tight text-[#10231A]">
+              SEO friendly
+            </h3>
+            <p class="md:col-span-8 font-['Plus_Jakarta_Sans'] text-base sm:text-lg leading-relaxed text-[#10231A]/80">
+              A clean structure helps search engines understand your business.
+            </p>
+          </div>
+
+          <div class="about-mow-stripe" aria-hidden="true"></div>
         </div>
       </div>
-    </div>
+    </section>
+
+    <!-- 4. Closing -->
+    <section class="w-full bg-[#10231A] text-white py-20 md:py-28">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8 text-center">
+        <img
+          src="assets/logo-white.webp"
+          alt="LawnFlow Studio"
+          class="h-10 w-auto mx-auto mb-8 object-contain"
+          loading="lazy"
+          decoding="async"
+        />
+        <h2 class="font-['Outfit'] text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight text-white">
+          Want a creative, modern redesign?
+        </h2>
+        <p class="mt-5 max-w-2xl mx-auto font-['Plus_Jakarta_Sans'] text-base sm:text-lg leading-relaxed text-white/80">
+          Make LawnFlow your first choice. Tell us what you need and we will give you a price.
+        </p>
+        <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a
+            href="signup.html"
+            class="inline-flex items-center justify-center w-full sm:w-auto px-8 py-4 rounded-full bg-[#86EC95] text-[#10231A] font-['Outfit'] font-bold text-base tracking-tight hover:opacity-90 transition-opacity"
+          >
+            Start your project
+          </a>
+          <a
+            href="index.html#projects"
+            class="inline-flex items-center justify-center w-full sm:w-auto px-8 py-4 rounded-full border border-white/25 text-white font-['Outfit'] font-semibold text-base tracking-tight hover:border-[#86EC95] hover:text-[#86EC95] transition-colors"
+          >
+            View our work
+          </a>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
     <div class="site-footer__container">
+      <div class="site-footer__grid">
+        <div class="site-footer__brand">
+          <a href="index.html" class="footer-brand-logo-link" aria-label="Lawnflow Studio">
+            <img src="assets/logo-black.webp" alt="Lawnflow Studio." class="footer-brand-logo-img" width="200"
+              height="54" loading="lazy" decoding="async" />
+          </a>
+          <p class="footer-slogan">
+            "Your website is a reflection of the work you do on the lawn."
+          </p>
+          <div class="footer-social-row">
+            <a href="https://www.youtube.com/@lawnflowstudio" target="_blank" rel="noopener noreferrer"
+              class="footer-social-link" aria-label="YouTube">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+              </svg>
+            </a>
+            <a href="https://www.facebook.com/lawnflowstudio/" target="_blank" rel="noopener noreferrer"
+              class="footer-social-link" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+              </svg>
+            </a>
+            <a href="https://www.instagram.com/lawnflowstudio/" target="_blank" rel="noopener noreferrer"
+              class="footer-social-link" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+              </svg>
+            </a>
+          </div>
+        </div>
+        <div class="site-footer__col">
+          <h4 class="footer-col-title">Pages</h4>
+          <ul class="footer-col-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="portfolio.html">Portfolio</a></li>
+            <li><a href="reviews.html">Reviews</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="site-footer__col">
+          <h4 class="footer-col-title">Services</h4>
+          <ul class="footer-col-list">
+            <li><a href="services.html">Brand Identity</a></li>
+            <li><a href="services.html">Website Design &amp; Development</a></li>
+            <li><a href="portfolio.html">Our Work &amp; Case Studies</a></li>
+            <li><a href="signup.html">Start Your Project</a></li>
+          </ul>
+        </div>
+      </div>
       <div class="site-footer__bottom">
-        <p class="footer-copyright-text">&copy; 2026 Lawnflow Studio. <a href="index.html" style="color:#111;">Home</a> &bull; <a href="services.html" style="color:#111;">Services</a> &bull; <a href="portfolio.html" style="color:#111;">Portfolio</a> &bull; <a href="reviews.html" style="color:#111;">Reviews</a> &bull; <a href="faq.html" style="color:#111;">FAQ</a> &bull; <a href="contact.html" style="color:#111;">Contact</a></p>
+        <p class="footer-copyright-text">
+          &copy; 2026 Lawnflow Studio. All rights reserved. Built exclusively for lawn care and landscaping professionals.
+        </p>
       </div>
     </div>
   </footer>

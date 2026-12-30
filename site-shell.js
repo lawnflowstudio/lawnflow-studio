@@ -209,9 +209,9 @@
             <label>Password *<input type="password" name="password" required minlength="6" placeholder="Create password" /></label>
             <label>Service Interest
               <select name="package">
-                <option value="Basic / Starter ($18 — 3 Days)">Website Development — Basic ($18 • 3 Days)</option>
-                <option value="Standard Growth ($30 — 7 Days)" selected>Website + Brand Identity — Standard ($30 • 7 Days)</option>
-                <option value="Premium Pro ($60 — 7 Days)">Full Website + Brand Identity — Premium ($60 • 7 Days)</option>
+                <option value="Brand Identity">Brand Identity</option>
+                <option value="Website Design & Development" selected>Website Design &amp; Development</option>
+                <option value="Brand Identity + Website">Brand Identity + Website</option>
               </select>
             </label>
             <button type="submit" class="lf-btn-signup lf-full-btn">Sign Up &amp; Save Account &rarr;</button>
@@ -323,7 +323,7 @@
             ${profile.package ? `<p><strong>Package:</strong> ${escapeHtml(profile.package)}</p>` : ''}
           </div>
           <div class="lf-profile-actions">
-            <a href="contact.html?action=Place+Order" class="lf-btn-signup lf-full-btn">Place Order Now &rarr;</a>
+            <a href="signup.html" class="lf-btn-signup lf-full-btn">Start Your Project &rarr;</a>
             <button type="button" class="lf-btn-login lf-full-btn" id="lfLogoutBtn">Log Out</button>
           </div>
         `;

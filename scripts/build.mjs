@@ -10,6 +10,7 @@ const staticFiles = [
   'site-shell.js',
   'portfolio-data.js',
   'style.css',
+  'tailwind-about.css',
   'robots.txt',
   '_headers',
   'favicon.png',
